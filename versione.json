@@ -1,35 +1,35 @@
 {
   "versione": "3.9.0",
   "pagina_download": "https://spacequantalgo.com/download",
-  "note": "Arriva SpaceQuant Algo 1.0.0: da qui la numerazione riparte dalla 1.0. Spread e commissioni in percentuale del prezzo (costi FTMO corretti), Strategie e Replay su più mercati, pagina Backtest più pulita.",
+  "note": "Arriva SpaceQuant Algo 1.1.0: da qui la numerazione riparte dalla 1.0. Nuovo Monitoraggio delle Strategie (anche in una finestra a parte) e spread misurato anno per anno nei conti FTMO e Dukascopy.",
   "artefatti": {
     "macArm": {
       "file": "SpaceQuant-Algo-arm64.dmg",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.0.0/SpaceQuant-Algo-arm64.dmg",
-      "sha256": "ab72f6cf3ad7166ac6fdb4c36c9851878f5606b2877fc331c091274dbdc1746f",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.1.0/SpaceQuant-Algo-arm64.dmg",
+      "sha256": "e359272fab42298b9361ba190b57be0161b8c1ebc128010a5d77d384a340b5d8",
       "size_mb": 470,
-      "size_byte": 470041799
+      "size_byte": 469878509
     },
     "macIntel": {
       "file": "SpaceQuant-Algo-x64.dmg",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.0.0/SpaceQuant-Algo-x64.dmg",
-      "sha256": "d55b55d3954d82fe662f43d96cf6ed9e7c04d3dd358fb080733ecba66a29343f",
-      "size_mb": 517,
-      "size_byte": 516871259
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.1.0/SpaceQuant-Algo-x64.dmg",
+      "sha256": "c1f2a5dec23b87433b1ba62b8c35a65a0077358da0f60be7f31b8e38053bb0c3",
+      "size_mb": 518,
+      "size_byte": 517508587
     },
     "winSetup": {
       "file": "SpaceQuant-Algo-Setup-x64.exe",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.0.0/SpaceQuant-Algo-Setup-x64.exe",
-      "sha256": "326f0b87d374adf7d366ae2264129099b2053e8630653da39437b25f45dca0e5",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.1.0/SpaceQuant-Algo-Setup-x64.exe",
+      "sha256": "76fc325cff3b0138f4b1aa54fb4b2e995d173e25f3bbc0cd5fbe88844d1b4c79",
       "size_mb": 313,
-      "size_byte": 312638258
+      "size_byte": 312875581
     },
     "winPortable": {
       "file": "SpaceQuant-Algo-portable-x64.zip",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.0.0/SpaceQuant-Algo-portable-x64.zip",
-      "sha256": "3fa16a179e22978f92bd9e9d10c03626ea7d0ac3596adcd18a59894533c637f7",
-      "size_mb": 459,
-      "size_byte": 459283282
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.1.0/SpaceQuant-Algo-portable-x64.zip",
+      "sha256": "5496e1f06268d9fcde18279b267e9f27cd50c65b35fb67b89796dc30f9d2e203",
+      "size_mb": 460,
+      "size_byte": 459588854
     }
   }
 }
