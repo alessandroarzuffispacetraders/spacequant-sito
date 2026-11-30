@@ -1,35 +1,35 @@
 {
-  "versione": "1.2.0",
+  "versione": "1.2.1",
   "pagina_download": "https://spacequantalgo.com/download",
-  "note": "File .sqa e progetti col logo di SpaceQuant, che si aprono col doppio clic; rischio scelto Strategia per Strategia nella Challenge prop; target preso dal Concetto; spread anno per anno selezionabile in ogni conto; eseguibilità corretta sui mercati quotati in un'altra valuta.",
+  "note": "Nuova grafica: tema scuro nero e movimento in tutte le pagine, tema SpaceQuant del grafico senza griglia; indicatori disegnati come su TradingView (livelli, gradini, segni e sfondi); nel Portafoglio le curve dei membri sovrapposte nella stessa data e in denaro, col contributo di ogni Strategia al totale.",
   "artefatti": {
     "macArm": {
       "file": "SpaceQuant-Algo-arm64.dmg",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.0/SpaceQuant-Algo-arm64.dmg",
-      "sha256": "742d56d5bf4302b70967ae5aa58f3d08d4a246caa5448ac1d3d94cdf4ee71f2d",
-      "size_mb": 471,
-      "size_byte": 470915794
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.1/SpaceQuant-Algo-arm64.dmg",
+      "sha256": "d6a9685a030b2b45176c7a8c5f796d7b90a923941f8021a01cc1a86f22c58cfe",
+      "size_mb": 473,
+      "size_byte": 472685397
     },
     "macIntel": {
       "file": "SpaceQuant-Algo-x64.dmg",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.0/SpaceQuant-Algo-x64.dmg",
-      "sha256": "6c40d07df4917b58235c3f3aa45bd2b2094f6b43646e916069d0eb9b0c70145f",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.1/SpaceQuant-Algo-x64.dmg",
+      "sha256": "1f988aaaca4a2fa1c04e6021c28dc1e49050f3df293a609c032e1acf1fc1a0ee",
       "size_mb": 518,
-      "size_byte": 518135464
+      "size_byte": 517673214
     },
     "winSetup": {
       "file": "SpaceQuant-Algo-Setup-x64.exe",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.0/SpaceQuant-Algo-Setup-x64.exe",
-      "sha256": "9fd02b837c749c5b556cb7f57a7e4da123345f16f0cf4cf9f9a243c5292d2141",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.1/SpaceQuant-Algo-Setup-x64.exe",
+      "sha256": "82005b81c4069c8e99215403c2953fe0c73072639238557a10da11e07677b380",
       "size_mb": 313,
-      "size_byte": 313059997
+      "size_byte": 313064455
     },
     "winPortable": {
       "file": "SpaceQuant-Algo-portable-x64.zip",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.0/SpaceQuant-Algo-portable-x64.zip",
-      "sha256": "64d4e0eca11e3f3e6a0d93f074b774652c075f54c985ae625de323c94b17fdeb",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.1/SpaceQuant-Algo-portable-x64.zip",
+      "sha256": "5ad4ebaaa1bebcdeaa7bc4e7d5d15d72038c33d328ac6ff049aad8cee5e797bd",
       "size_mb": 460,
-      "size_byte": 459850114
+      "size_byte": 459875455
     }
   }
 }

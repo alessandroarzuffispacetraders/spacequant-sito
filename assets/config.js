@@ -12,8 +12,8 @@
 const CONFIG = {
 
   /* --- Versione pubblicata ------------------------------------------------ */
-  version: '1.2.0',
-  commit: '4246657',
+  version: '1.2.1',
+  commit: '4ca32d6',
   releaseDate: '2026-08-13',
 
   /* --- Dove stanno gli installer -----------------------------------------
@@ -31,7 +31,7 @@ const CONFIG = {
 
      Cambiare distributore è questa riga sola: la forma «base + nome del file»
      è la stessa su GitHub, su un bucket R2 o su qualunque altro appoggio.     */
-  downloadBase: 'https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.0',
+  downloadBase: 'https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.2.1',
 
   /* --- Checkout Whop ------------------------------------------------------
      Il pagamento NON lascia il sito: il modulo di Whop si apre in una finestra
@@ -140,26 +140,26 @@ const CONFIG = {
   builds: {
     macArm: {
       file: 'SpaceQuant-Algo-arm64.dmg',
-      size: 471,
-      sha256: '742d56d5bf4302b70967ae5aa58f3d08d4a246caa5448ac1d3d94cdf4ee71f2d',
+      size: 473,
+      sha256: 'd6a9685a030b2b45176c7a8c5f796d7b90a923941f8021a01cc1a86f22c58cfe',
       os: 'mac', arch: 'arm64',
     },
     macIntel: {
       file: 'SpaceQuant-Algo-x64.dmg',
       size: 518,
-      sha256: '6c40d07df4917b58235c3f3aa45bd2b2094f6b43646e916069d0eb9b0c70145f',
+      sha256: '1f988aaaca4a2fa1c04e6021c28dc1e49050f3df293a609c032e1acf1fc1a0ee',
       os: 'mac', arch: 'x64',
     },
     winSetup: {
       file: 'SpaceQuant-Algo-Setup-x64.exe',
       size: 313,
-      sha256: '9fd02b837c749c5b556cb7f57a7e4da123345f16f0cf4cf9f9a243c5292d2141',
+      sha256: '82005b81c4069c8e99215403c2953fe0c73072639238557a10da11e07677b380',
       os: 'win', arch: 'x64',
     },
     winPortable: {
       file: 'SpaceQuant-Algo-portable-x64.zip',
       size: 460,
-      sha256: '64d4e0eca11e3f3e6a0d93f074b774652c075f54c985ae625de323c94b17fdeb',
+      sha256: '5ad4ebaaa1bebcdeaa7bc4e7d5d15d72038c33d328ac6ff049aad8cee5e797bd',
       os: 'win', arch: 'x64',
     },
   },
