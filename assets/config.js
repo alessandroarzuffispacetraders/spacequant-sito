@@ -12,8 +12,8 @@
 const CONFIG = {
 
   /* --- Versione pubblicata ------------------------------------------------ */
-  version: '1.3.0',
-  commit: 'b12a465',
+  version: '1.4.0',
+  commit: '19bf6c6',
   releaseDate: '2026-08-13',
 
   /* --- Dove stanno gli installer -----------------------------------------
@@ -31,7 +31,7 @@ const CONFIG = {
 
      Cambiare distributore è questa riga sola: la forma «base + nome del file»
      è la stessa su GitHub, su un bucket R2 o su qualunque altro appoggio.     */
-  downloadBase: 'https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.3.0',
+  downloadBase: 'https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.0',
 
   /* --- Checkout Whop ------------------------------------------------------
      Il pagamento NON lascia il sito: il modulo di Whop si apre in una finestra
@@ -140,26 +140,26 @@ const CONFIG = {
   builds: {
     macArm: {
       file: 'SpaceQuant-Algo-arm64.dmg',
-      size: 471,
-      sha256: 'd1b554af35fb199b8e095c845452601187d03fd0e3e465cfadfe7c9a3cc07387',
+      size: 512,
+      sha256: '2dbf56deaa4a030665b423b45b07b181336fa26394b9f3abb88d7ba63301bd9b',
       os: 'mac', arch: 'arm64',
     },
     macIntel: {
       file: 'SpaceQuant-Algo-x64.dmg',
-      size: 518,
-      sha256: 'ce04078ee2ffa35f6cd16601ddfc106a606cde8e0a6a5a1e76aea41682e51849',
+      size: 561,
+      sha256: '530096cc987808141291198b7d68362b00b8015d8f555476c6f7e8e8aadf83a6',
       os: 'mac', arch: 'x64',
     },
     winSetup: {
       file: 'SpaceQuant-Algo-Setup-x64.exe',
-      size: 313,
-      sha256: '40bd3650ef369cac215ea03e0eff8fd921e65339b869637fa8f29a766087e986',
+      size: 334,
+      sha256: 'f9abff16072daaffa060023a82922928880cdd1b186b0f9b96213f337a88aadb',
       os: 'win', arch: 'x64',
     },
     winPortable: {
       file: 'SpaceQuant-Algo-portable-x64.zip',
-      size: 460,
-      sha256: '45635bfe7bc97139a3ee1ec500212d714a10f200fbb6de3a629117dbc63cc44b',
+      size: 494,
+      sha256: '5bd3d69edc29b9ac246c342830415ebe38a95b886467686d7a0be58ce5cebe0d',
       os: 'win', arch: 'x64',
     },
   },
