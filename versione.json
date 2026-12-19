@@ -1,35 +1,35 @@
 {
   "versione": "3.9.0",
   "pagina_download": "https://spacequantalgo.com/download",
-  "note": "Arriva SpaceQuant Algo 1.4.0: da qui la numerazione riparte dalla 1.0. Assistente AI dentro la piattaforma: collega il tuo Claude Code e chiedigli Strategie, Concetti, backtest e analisi, guardandolo lavorare sullo schermo; Data Analyst, analisi in Python dentro il progetto con grafici, pagine e PDF; Biblioteca dei paper, con «Genera paper» da una ricerca di Market Research; dati esterni (calendario economico, calendari di borsa, serie da CSV) nel grafico, nei Concetti, in Market Research e nella Strategia in codice; nuovo selettore dei mercati nel Chart; barra di navigazione in alto, facoltativa da Settings.",
+  "note": "Arriva SpaceQuant Algo 1.4.1: da qui la numerazione riparte dalla 1.0. Assistente AI: ora ha sempre tutte le sue azioni (nella 1.4.0, sul Mac aperta dal Finder e su Windows, rispondeva di non poter fare niente); Biblioteca dei paper in una cartella a tua scelta, anche su iCloud Drive per usarla da più computer; condividi una cartella della Biblioteca come file .sqb e importa quelli che ricevi, con l'anteprima e i doppioni riconosciuti; «Nuova cartella» della Biblioteca ora funziona anche nell'app.",
   "artefatti": {
     "macArm": {
       "file": "SpaceQuant-Algo-arm64.dmg",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.0/SpaceQuant-Algo-arm64.dmg",
-      "sha256": "2dbf56deaa4a030665b423b45b07b181336fa26394b9f3abb88d7ba63301bd9b",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.1/SpaceQuant-Algo-arm64.dmg",
+      "sha256": "2c3863136cfae945dd835f595f22997109137a0c0f055408fbcee1262a7a9419",
       "size_mb": 512,
-      "size_byte": 511661189
+      "size_byte": 511596549
     },
     "macIntel": {
       "file": "SpaceQuant-Algo-x64.dmg",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.0/SpaceQuant-Algo-x64.dmg",
-      "sha256": "530096cc987808141291198b7d68362b00b8015d8f555476c6f7e8e8aadf83a6",
-      "size_mb": 561,
-      "size_byte": 561169389
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.1/SpaceQuant-Algo-x64.dmg",
+      "sha256": "17d77ee4b457b99833116e4edba71780f09621d3897072ba16145f4a447a02bb",
+      "size_mb": 562,
+      "size_byte": 561797006
     },
     "winSetup": {
       "file": "SpaceQuant-Algo-Setup-x64.exe",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.0/SpaceQuant-Algo-Setup-x64.exe",
-      "sha256": "f9abff16072daaffa060023a82922928880cdd1b186b0f9b96213f337a88aadb",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.1/SpaceQuant-Algo-Setup-x64.exe",
+      "sha256": "1a541a53e2a3a23301ca973ace0bddd74c733bb68f85e3d041a6a5b0f53d70f0",
       "size_mb": 334,
-      "size_byte": 333908926
+      "size_byte": 334039677
     },
     "winPortable": {
       "file": "SpaceQuant-Algo-portable-x64.zip",
-      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.0/SpaceQuant-Algo-portable-x64.zip",
-      "sha256": "5bd3d69edc29b9ac246c342830415ebe38a95b886467686d7a0be58ce5cebe0d",
+      "url": "https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.1/SpaceQuant-Algo-portable-x64.zip",
+      "sha256": "8cdae99c8c9e51bdad0096c6c5b198e045ebe3aeb43ff485a16cbacf912cd736",
       "size_mb": 494,
-      "size_byte": 493715101
+      "size_byte": 493862584
     }
   }
 }

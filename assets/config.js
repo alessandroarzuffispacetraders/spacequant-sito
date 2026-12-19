@@ -12,8 +12,8 @@
 const CONFIG = {
 
   /* --- Versione pubblicata ------------------------------------------------ */
-  version: '1.4.0',
-  commit: '19bf6c6',
+  version: '1.4.1',
+  commit: 'ef28b11',
   releaseDate: '2026-08-13',
 
   /* --- Dove stanno gli installer -----------------------------------------
@@ -31,7 +31,7 @@ const CONFIG = {
 
      Cambiare distributore è questa riga sola: la forma «base + nome del file»
      è la stessa su GitHub, su un bucket R2 o su qualunque altro appoggio.     */
-  downloadBase: 'https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.0',
+  downloadBase: 'https://github.com/alessandroarzuffispacetraders/spacequant-releases/releases/download/1.4.1',
 
   /* --- Checkout Whop ------------------------------------------------------
      Il pagamento NON lascia il sito: il modulo di Whop si apre in una finestra
@@ -141,25 +141,25 @@ const CONFIG = {
     macArm: {
       file: 'SpaceQuant-Algo-arm64.dmg',
       size: 512,
-      sha256: '2dbf56deaa4a030665b423b45b07b181336fa26394b9f3abb88d7ba63301bd9b',
+      sha256: '2c3863136cfae945dd835f595f22997109137a0c0f055408fbcee1262a7a9419',
       os: 'mac', arch: 'arm64',
     },
     macIntel: {
       file: 'SpaceQuant-Algo-x64.dmg',
-      size: 561,
-      sha256: '530096cc987808141291198b7d68362b00b8015d8f555476c6f7e8e8aadf83a6',
+      size: 562,
+      sha256: '17d77ee4b457b99833116e4edba71780f09621d3897072ba16145f4a447a02bb',
       os: 'mac', arch: 'x64',
     },
     winSetup: {
       file: 'SpaceQuant-Algo-Setup-x64.exe',
       size: 334,
-      sha256: 'f9abff16072daaffa060023a82922928880cdd1b186b0f9b96213f337a88aadb',
+      sha256: '1a541a53e2a3a23301ca973ace0bddd74c733bb68f85e3d041a6a5b0f53d70f0',
       os: 'win', arch: 'x64',
     },
     winPortable: {
       file: 'SpaceQuant-Algo-portable-x64.zip',
       size: 494,
-      sha256: '5bd3d69edc29b9ac246c342830415ebe38a95b886467686d7a0be58ce5cebe0d',
+      sha256: '8cdae99c8c9e51bdad0096c6c5b198e045ebe3aeb43ff485a16cbacf912cd736',
       os: 'win', arch: 'x64',
     },
   },
