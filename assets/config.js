@@ -92,24 +92,12 @@ const CONFIG = {
     plan: 'mensile',
   },
 
-  /* --- L'evento ----------------------------------------------------------
-     SiGMA World, padiglione FX World, Fiera Roma (2–5 novembre). Qui vanno i
-     giorni in cui CI SIAMO NOI per gli incontri — il 3, il 4 e il 5, non il 2
-     — e diventano i pulsanti «quando ci vediamo» del modulo in broker.html,
-     col nome del giorno nella lingua della pagina, più «qualunque giorno».
-     ⚠️ La frase sopra al modulo li ripete a parole («il 3, il 4 e il 5
-     novembre»): sta nell'HTML perché deve leggersi anche senza JavaScript.
-     Cambiando i giorni qui si cambia anche quella. */
-  event: {
-    days: ['2026-11-03', '2026-11-04', '2026-11-05'],
-  },
-
   /* --- Contatti ----------------------------------------------------------- */
   supportEmail: 'info@oriontradedynamics.com',
 
   /* Numero WhatsApp in formato internazionale, SENZA «+», spazi o trattini:
-     è la forma che vuole wa.me. Ci arriva chi chiede un incontro al SiGMA
-     World da broker.html, col messaggio già scritto.
+     è la forma che vuole wa.me. Ci arriva chi chiede una chiamata da
+     broker.html, col messaggio già scritto.
 
      ⚠️ QUI VA IL NUMERO, NON IL LINK BREVE. WhatsApp Business genera anche un
      indirizzo della forma `wa.me/message/CODICE`: è comodo da mandare a mano,

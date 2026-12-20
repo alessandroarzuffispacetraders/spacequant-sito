@@ -1077,56 +1077,26 @@
   const form = document.getElementById('bk-form');
   const done = document.getElementById('bk-done');
 
+  /* Fino al 5 novembre 2026 il modulo fissava un incontro al SiGMA World di
+     Roma, con i giorni della fiera da scegliere. Passato l'evento chiede una
+     chiamata, e i giorni non ci sono più. */
   const TESTI = {
     it: {
-      msg: (n, s, g) => 'Ciao, sono ' + n + ' di ' + s + '. Vorrei incontrarvi al SiGMA World di Roma' +
-                        (g ? ' ' + g : '') + ' per parlare di una collaborazione con SpaceQuant.',
-      giorno: g => '— ' + g,
-      oggetto: s => 'SiGMA World — incontro con ' + s,
+      msg: (n, s) => 'Ciao, sono ' + n + ' di ' + s + '. Vorrei fissare una chiamata per parlare di una collaborazione con SpaceQuant.',
+      oggetto: s => 'SpaceQuant — collaborazione con ' + s,
     },
     en: {
-      msg: (n, s, g) => 'Hi, I\'m ' + n + ' from ' + s + '. I\'d like to meet you at SiGMA World in Rome' +
-                        (g ? ' ' + g : '') + ' to talk about partnering with SpaceQuant.',
-      giorno: g => 'on ' + g,
-      oggetto: s => 'SiGMA World — meeting with ' + s,
+      msg: (n, s) => 'Hi, I\'m ' + n + ' from ' + s + '. I\'d like to book a call to talk about partnering with SpaceQuant.',
+      oggetto: s => 'SpaceQuant — partnership with ' + s,
     },
   };
-
-  function giorni() {
-    const row = document.getElementById('bk-days');
-    if (!row || !CONFIG.event || !CONFIG.event.days) return;
-    const sel = (form.querySelector('input[name="giorno"]:checked') || {}).value || '';
-    const loc = lingua() === 'en' ? 'en-GB' : 'it-IT';
-    const breve = new Intl.DateTimeFormat(loc, { weekday: 'short', day: 'numeric' });
-    row.querySelectorAll('.bk-day:not(.bk-day-any)').forEach(n => n.remove());
-    CONFIG.event.days.forEach(function (iso) {
-      const [y, m, d] = iso.split('-').map(Number);
-      const data = new Date(y, m - 1, d);
-      const l = document.createElement('label');
-      l.className = 'bk-day';
-      l.innerHTML = '<input type="radio" name="giorno"><span></span>';
-      l.querySelector('input').value = iso;
-      l.querySelector('input').checked = (sel === iso);
-      l.querySelector('span').textContent = breve.format(data);
-      row.insertBefore(l, row.querySelector('.bk-day-any'));
-    });
-  }
-
-  function giornoLungo(iso) {
-    if (!iso) return '';
-    const [y, m, d] = iso.split('-').map(Number);
-    const loc = lingua() === 'en' ? 'en-GB' : 'it-IT';
-    return new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' })
-      .format(new Date(y, m - 1, d));
-  }
 
   function componi() {
     const d = new FormData(form);
     const nome = String(d.get('nome') || '').trim().slice(0, 80);
     const soc  = String(d.get('societa') || '').trim().slice(0, 80);
-    const g    = String(d.get('giorno') || '');
     const T = TESTI[lingua()];
-    return { nome, soc, testo: T.msg(nome, soc, g ? T.giorno(giornoLungo(g)) : ''), oggetto: T.oggetto(soc) };
+    return { nome, soc, testo: T.msg(nome, soc), oggetto: T.oggetto(soc) };
   }
 
   function mostraMessaggio() {
@@ -1238,15 +1208,13 @@
   reduced.addEventListener('change', function () { tutto(); avviaCiclo(); });
 
   /* Cambiando lingua cambiano le parole dentro i canvas, la larghezza dei
-     passaggi (quindi la corsa laterale) e i nomi dei giorni. */
+     passaggi (quindi la corsa laterale) e il messaggio già composto. */
   document.addEventListener('sq:langchange', function () {
-    if (form) giorni();
     if (done && !done.hidden) mostraMessaggio();
     tutto();
   });
 
   function avvio() {
-    if (form) giorni();
     if (tri) scegliNodo('broker');
     tutto();
     avviaCiclo();

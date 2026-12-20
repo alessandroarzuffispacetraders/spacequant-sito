@@ -55,7 +55,7 @@
     </a>
     <nav class="nav">
       <a class="hide-sm" href="index.html#come-funziona" data-i18n="nav.how">Come funziona</a>
-      <a class="hide-sm" href="index.html#ottimizzazione" data-i18n="nav.opt">Ottimizzazione</a>
+      <a class="hide-sm" href="index.html#assistente" data-i18n="nav.ai">Assistente AI</a>
       <a href="pricing.html" aria-current="page" data-i18n="nav.pricing">Abbonamento</a>
       <a href="download.html" data-i18n="nav.dl">Download</a>
       <div class="lang" role="group" aria-label="Lingua / Language">
@@ -188,18 +188,20 @@
     <div class="grid grid-2 mt-3">
       <div>
         <ul class="list list-check">
-          <li data-i18n="pr.inc.i1">Costruzione delle strategie: setup di ingresso, albero delle condizioni, uscite, regole di gestione, dimensionamento del rischio</li>
-          <li data-i18n="pr.inc.i2">Backtest con il conteggio integrale dei segnali non diventati trade, motivo per motivo</li>
-          <li data-i18n="pr.inc.i3">Ottimizzazione dei parametri, separazione in-sample / out-of-sample, replay dei trade sul grafico</li>
-          <li data-i18n="pr.inc.i4">Export dell'Expert Advisor in MQL5, con il rifiuto esplicito di ciò che non è traducibile fedelmente</li>
+          <li data-i18n="pr.inc.i1">Strategie a blocchi o in codice Python, con il grafico che le mostra dal vivo mentre le scrivi</li>
+          <li data-i18n="pr.inc.i2">I tuoi Concetti in Python, indicatori e condizioni, validati contro il look-ahead</li>
+          <li data-i18n="pr.inc.i3">Backtest al lordo e al netto di spread, commissioni, slippage e swap, con ogni segnale scartato contato e motivato</li>
+          <li data-i18n="pr.inc.i4">Ottimizzazione fino a 50.000 combinazioni, walk-forward, Monte Carlo e un quarto dello storico chiuso per la verifica finale</li>
+          <li data-i18n="pr.inc.i5">Market Research, Studio, Data Analyst con grafici 3D e la Biblioteca dei paper</li>
         </ul>
       </div>
       <div>
         <ul class="list list-check">
-          <li data-i18n="pr.inc.i5">Pacchetto di indicatori di verifica da confrontare barra per barra con il motore</li>
-          <li data-i18n="pr.inc.i6">Registro dei mercati con provenienza dichiarata delle specifiche di contratto</li>
-          <li data-i18n="pr.inc.i7">Due dispositivi per abbonamento, su macOS e Windows</li>
-          <li data-i18n="pr.inc.i8">Aggiornamenti dell'applicazione inclusi per tutta la durata dell'abbonamento</li>
+          <li data-i18n="pr.inc.i6">Portafogli e simulatore delle challenge prop (FTMO e The5ers), con l'EA che porta dentro le regole della prop</li>
+          <li data-i18n="pr.inc.i7">Export dell'Expert Advisor in MQL5, con gli indicatori di verifica e il rifiuto esplicito di ciò che non è traducibile fedelmente</li>
+          <li data-i18n="pr.inc.i8">34 mercati da scaricare da Dukascopy (forex, oro, argento, indici) più i tuoi CSV, e dati esterni point-in-time</li>
+          <li data-i18n="pr.inc.i9">L'assistente AI, facoltativo: lavora con Claude Code e con il tuo abbonamento Claude, senza chiave API</li>
+          <li data-i18n="pr.inc.i10">Due dispositivi, macOS e Windows, e gli aggiornamenti dentro l'app per tutta la durata dell'abbonamento</li>
         </ul>
       </div>
     </div>
@@ -207,9 +209,11 @@
     <div class="note note-info">
       <div class="note-title" data-i18n="pr.inc.note.t">Cosa ti serve avere già</div>
       <p data-i18n="pr.inc.note.b">
-        Un Mac o un PC Windows, e MetaTrader 5 se vuoi compilare e far girare
-        l'Expert Advisor che esporti. SpaceQuant non è un broker: non esegue
-        ordini e non accede al tuo conto.
+        Un Mac (macOS 12.3 o successivo) o un PC Windows x64, e MetaTrader 5
+        se vuoi compilare e far girare l'Expert Advisor che esporti. Per
+        l'assistente, che è facoltativo, servono Claude Code e un abbonamento
+        Claude. SpaceQuant non è un broker: non esegue ordini e non accede al
+        tuo conto.
       </p>
     </div>
   </div>
@@ -249,7 +253,7 @@
     <div class="faq">
       <details>
         <summary data-i18n="pr.faq.q1">Su quanti computer posso usarlo?</summary>
-        <p data-i18n="pr.faq.a1">Due per abbonamento. Non esiste ancora una pagina per vedere quali dispositivi hai collegato o per liberarne uno: se cambi computer scrivici e liberiamo noi lo slot.</p>
+        <p data-i18n="pr.faq.a1">Due per abbonamento. Li vedi e ne liberi uno da Settings › Licenza › «I miei dispositivi», oppure con «Rimuovi e accedi» al momento dell'accesso.</p>
       </details>
       <details>
         <summary data-i18n="pr.faq.q2">Funziona senza connessione?</summary>
@@ -257,11 +261,23 @@
       </details>
       <details>
         <summary data-i18n="pr.faq.q3">Come si aggiorna l'applicazione?</summary>
-        <p data-i18n="pr.faq.a3">Per ora manualmente: quando esce una versione nuova la scarichi dalla pagina di download e la reinstalli sopra la precedente. Strategie e dati restano dove sono.</p>
+        <p data-i18n="pr.faq.a3">Dall'app. Quando esce una versione nuova compare un punto blu: «Scarica e installa», poi «Riavvia e installa». Il file viene verificato prima dell'installazione, e strategie e dati restano dove sono.</p>
       </details>
       <details>
         <summary data-i18n="pr.faq.q4">Serve MetaTrader 5?</summary>
         <p data-i18n="pr.faq.a4">Per costruire e misurare le strategie no. Serve se vuoi compilare l'Expert Advisor esportato e usarlo: la compilazione avviene in MetaEditor, ed è sempre da fare prima dell'uso, perché i controlli interni di SpaceQuant non sostituiscono il compilatore.</p>
+      </details>
+      <details>
+        <summary data-i18n="pr.faq.q7">Serve un abbonamento Claude?</summary>
+        <p data-i18n="pr.faq.a7">Solo per l'assistente AI, che è facoltativo. L'assistente usa Claude Code installato sul tuo computer e consuma il tuo piano Claude: niente chiave API, e SpaceQuant non ti fa pagare a consumo. Quello che l'assistente legge (risultati, codice, allegati) va al tuo servizio Claude. Tutto il resto funziona senza.</p>
+      </details>
+      <details>
+        <summary data-i18n="pr.faq.q8">Su quali mercati funziona?</summary>
+        <p data-i18n="pr.faq.a8">Sui 34 mercati di Dukascopy con la scala dei prezzi verificata: forex, oro, argento e indici azionari, scaricati al minuto sul tuo disco. Puoi aggiungere i tuoi dati da un CSV. Niente azioni singole, futures o criptovalute.</p>
+      </details>
+      <details>
+        <summary data-i18n="pr.faq.q9">In che lingua è l'applicazione?</summary>
+        <p data-i18n="pr.faq.a9">In italiano, con alcune voci in inglese.</p>
       </details>
       <details>
         <summary data-i18n="pr.faq.q5">Come si disdice?</summary>
@@ -363,6 +379,7 @@
       <div>
         <h4 data-i18n="ft.product">Prodotto</h4>
         <a href="index.html#come-funziona" data-i18n="nav.how">Come funziona</a>
+        <a href="index.html#assistente" data-i18n="nav.ai">Assistente AI</a>
         <a href="index.html#ottimizzazione" data-i18n="nav.opt">Ottimizzazione</a>
         <a href="pricing.html" data-i18n="nav.pricing">Abbonamento</a>
         <a href="download.html" data-i18n="nav.dl">Download</a>
@@ -370,7 +387,7 @@
       </div>
       <div>
         <h4 data-i18n="ft.support">Assistenza</h4>
-        <a data-cfg-href="supportEmail" href="#"><span data-cfg="supportEmail">da definire</span></a>
+        <a data-cfg-href="supportEmail" href="#"><span data-cfg="supportEmail">info@oriontradedynamics.com</span></a>
       </div>
     </div>
     <div class="disclaimer">

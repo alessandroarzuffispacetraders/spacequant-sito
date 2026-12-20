@@ -235,122 +235,12 @@
 
   /* =========================================================================
      SCENA 2 — L'EVIDENZA
-     La soglia è √(2·ln N): è la formula vera del prodotto
-     (research/evidenza.py). Il risultato NON cambia mai — cambia l'asticella.
-     È tutto l'argomento della sezione, e si vede solo mettendoli insieme.
+     Fino alla 1.4.1 qui c'era un disegno della soglia che sale col numero
+     di tentativi. Per le Strategie l'app non lo fa (il numero di tentativi
+     è mostrato ma non entra nel Deflated Sharpe), e la sezione è stata
+     riscritta sul verdetto a semaforo: sono righe di testo, come le
+     pastiglie dei difetti, e si accendono con la stessa funzione qui sotto.
      ========================================================================= */
-
-  const N_MAX = 1000;
-  const RISULTATO = 3.0;                    // t del risultato, fisso
-  const soglia = n => Math.sqrt(2 * Math.log(Math.max(n, 1.0001)));
-  const N_CROSS = Math.exp(RISULTATO * RISULTATO / 2);   // ≈ 90 tentativi
-
-  function scenaEvidenza(fig, p) {
-    const g = prepara(fig.querySelector('canvas'));
-    if (!g) return;
-    const { ctx, w, h, k } = g;
-    const P = paroleDi(fig);
-    const padL = 16 * k, padR = 16 * k, padT = 30 * k, padB = 34 * k;
-    const x0 = padL, x1 = w - padR, y0 = padT, y1 = h - padB;
-    const yMax = 4.2;
-    const X = n => x0 + (x1 - x0) * (Math.log(Math.max(n, 1)) / Math.log(N_MAX));
-    const Y = v => y1 - (y1 - y0) * (v / yMax);
-
-    /* Quanti tentativi a questo punto della corsa.
-       ⚠️ NON una salita esponenziale uniforme: quella porta oltre
-       l'attraversamento nei primi istanti, e il resto della scena non ha più
-       niente da dire. Il passo è spezzato in due, con l'attraversamento al 60%
-       della corsa: prima si guarda un risultato che regge, poi lo si guarda
-       smettere di reggere. Il secondo momento vale solo se il primo è durato. */
-    const t = easeInOut(norm(p, 0.06, 0.94));
-    const lnC = Math.log(N_CROSS), lnM = Math.log(N_MAX), QUANDO = 0.6;
-    const ln = t <= QUANDO ? (t / QUANDO) * lnC
-                           : lnC + ((t - QUANDO) / (1 - QUANDO)) * (lnM - lnC);
-    const n = Math.max(1, Math.round(Math.exp(ln)));
-
-    // i due assi, appena accennati: la disciplina del grafico del prodotto
-    ctx.strokeStyle = COL.rule;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(x0, Math.round(y1) + 0.5); ctx.lineTo(x1, Math.round(y1) + 0.5);
-    ctx.stroke();
-
-    // il risultato: una riga orizzontale che non si muove mai
-    const rr = easeOut(norm(p, 0.02, 0.18));
-    if (rr > 0.01) {
-      ctx.save();
-      ctx.globalAlpha = rr;
-      ctx.strokeStyle = COL.viola;
-      ctx.lineWidth = Math.max(1.4, 1.8 * k);
-      ctx.setLineDash([6 * k, 5 * k]);
-      ctx.beginPath();
-      ctx.moveTo(x0, Y(RISULTATO)); ctx.lineTo(x1, Y(RISULTATO));
-      ctx.stroke();
-      ctx.setLineDash([]);
-      testo(ctx, P[2] || '', x0, Y(RISULTATO) - 12 * k, 11 * k, COL.viola);
-      ctx.restore();
-    }
-
-    // la soglia che sale col numero di tentativi
-    ctx.strokeStyle = COL.ink;
-    ctx.lineWidth = Math.max(1.8, 2.4 * k);
-    ctx.lineJoin = 'round';
-    ctx.beginPath();
-    for (let i = 0; i <= 160; i++) {
-      const nn = Math.exp((i / 160) * Math.log(Math.max(n, 1.02)));
-      const x = X(nn), y = Y(soglia(nn));
-      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
-    }
-    ctx.stroke();
-
-    const sopra = soglia(n) < RISULTATO;      // il risultato batte ancora la soglia?
-
-    /* L'area fra il risultato e la soglia, in DUE colori: verde finché il
-       risultato batteva la soglia, ambra da dove ha smesso. Un colore solo
-       riscriverebbe il passato — a fine corsa direbbe che non ha mai retto,
-       che è il contrario di quello che è successo. */
-    function riempi(daN, aN, colore) {
-      if (aN <= daN) return;
-      ctx.save();
-      ctx.globalAlpha = 0.16;
-      ctx.fillStyle = colore;
-      ctx.beginPath();
-      ctx.moveTo(X(daN), Y(RISULTATO));
-      const passi = 90;
-      for (let i = 0; i <= passi; i++) {
-        const nn = Math.exp(lerp(Math.log(daN), Math.log(aN), i / passi));
-        ctx.lineTo(X(nn), Y(soglia(nn)));
-      }
-      ctx.lineTo(X(aN), Y(RISULTATO));
-      ctx.closePath();
-      ctx.fill();
-      ctx.restore();
-    }
-    riempi(1, Math.min(n, N_CROSS), COL.verde);
-    riempi(N_CROSS, n, COL.ambra);
-
-    // la testa della curva
-    ctx.beginPath();
-    ctx.arc(X(n), Y(soglia(n)), 4 * k, 0, Math.PI * 2);
-    ctx.fillStyle = COL.ink;
-    ctx.fill();
-
-    // il contatore e il verdetto
-    testo(ctx, String(n), x0, y0 - 12 * k, 22 * k, COL.ink);
-    testo(ctx, P[0] || '', x0 + ctx.measureText(String(n)).width + 10 * k, y0 - 9 * k,
-          11 * k, COL.t3);
-    /* l'etichetta segue la testa: ferma a destra, a inizio corsa era lontana
-       dalla cosa che nomina */
-    const xh = X(n), yh = Y(soglia(n));
-    testo(ctx, P[1] || '', Math.min(xh + 10 * k, x1), yh - 13 * k, 11 * k, COL.t2,
-          xh > x1 - 90 * k ? 'right' : 'left');
-
-    const verdetto = sopra ? (P[3] || '') : (P[4] || '');
-    ctx.save();
-    ctx.globalAlpha = easeOut(norm(p, 0.2, 0.34));
-    testo(ctx, verdetto, x1, y1 + 18 * k, 12 * k, sopra ? COL.verde : COL.ambra, 'right');
-    ctx.restore();
-  }
 
   /* =========================================================================
      SCENA 3 — LE TRE PASTIGLIE
@@ -362,8 +252,11 @@
 
   function scenaDifetti(el, p) {
     const righe = el.querySelectorAll('.pas');
+    /* Il passo fra una riga e l'altra si stringe se le righe sono di più
+       (le sei del semaforo): l'ultima deve arrivare accesa a fine corsa. */
+    const passo = righe.length > 1 ? Math.min(0.16, 0.58 / (righe.length - 1)) : 0;
     for (let i = 0; i < righe.length; i++) {
-      const a = easeOut(clamp((p - i * 0.16) / 0.42, 0, 1));
+      const a = easeOut(clamp((p - i * passo) / 0.42, 0, 1));
       righe[i].style.setProperty('--on', a.toFixed(3));
     }
   }
@@ -375,7 +268,7 @@
   const scene = [];
   const add = (sel, fn) => { const el = document.querySelector(sel); if (el) scene.push({ el, fn }); };
   add('#sc-riserva',  scenaRiserva);
-  add('#sc-evidenza', scenaEvidenza);
+  add('#sc-evidenza', scenaDifetti);
   add('#sc-difetti',  scenaDifetti);
   if (!scene.length) return;
 

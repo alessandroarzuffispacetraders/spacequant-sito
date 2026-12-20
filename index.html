@@ -72,7 +72,7 @@
     </a>
     <nav class="nav">
       <a class="hide-sm" href="#come-funziona" data-i18n="nav.how">Come funziona</a>
-      <a class="hide-sm" href="#ottimizzazione" data-i18n="nav.opt">Ottimizzazione</a>
+      <a class="hide-sm" href="#assistente" data-i18n="nav.ai">Assistente AI</a>
       <a href="pricing.html" data-i18n="nav.pricing">Abbonamento</a>
       <a href="download.html" data-i18n="nav.dl">Download</a>
       <div class="lang" role="group" aria-label="Lingua / Language">
@@ -119,11 +119,10 @@
           <h1 data-i18n-html="home.hero.h1">Tutto il tuo backtest,<br>in un solo click.</h1>
           <div class="btn-row hero-cta">
             <a class="btn btn-primary btn-lg" href="pricing.html" data-i18n="home.hero.cta1">Abbonati</a>
-            <!-- L'evento: porta alla pagina per i broker, che è scritta per chi
-                 ci incontra al SiGMA World. Il puntino dice che è adesso.
-                 ⚠️ Passato l'evento (5 novembre 2026) questo pulsante va
-                 cambiato: un invito a una fiera già chiusa è peggio di niente. -->
-            <a class="btn btn-ghost btn-lg btn-event" href="broker.html"><span class="btn-dot" aria-hidden="true"></span><span data-i18n="home.hero.cta2">SiGMA World · Roma</span></a>
+            <!-- Porta alla sequenza dell'assistente, più giù in questa pagina:
+                 è la novità più grossa dalla 1.0. Fino al 5 novembre 2026 qui
+                 c'era l'invito al SiGMA World di Roma. -->
+            <a class="btn btn-ghost btn-lg" href="#assistente" data-i18n="home.hero.cta2">Guarda l'assistente</a>
           </div>
           <p class="cine-hint" id="cine-hint">
             <span data-i18n="home.cine.hint">Scorri</span>
@@ -147,7 +146,7 @@
                   <span class="app-btn">+ <span data-i18n="home.app.indicator">Indicatore</span></span>
                   <span class="app-btn" data-i18n="home.app.occurrences">Occorrenze</span>
                   <span class="app-btn hide-sm" data-i18n="home.app.debug">Debug</span>
-                  <span class="app-btn app-btn-on" data-i18n="home.app.replay">Replay</span>
+                  <span class="app-btn" data-i18n="home.app.pending">Pendenti</span>
                 </div>
 
                 <div class="app-body">
@@ -204,7 +203,7 @@
 
                     <div class="panel panel-mql" id="panel-mql" hidden>
                       <div class="panel-head">
-                        <span class="mql-file">SQ_EMA_CROSS_a7f31c04.mq5</span>
+                        <span class="mql-file">trend_oro_e_gbpjpy.mq5</span>
                       </div>
                       <pre class="mql-code" id="mql-code"></pre>
                     </div>
@@ -233,6 +232,371 @@
       </div>
 
     </div>
+  </div>
+</section>
+
+<!-- ===================== DALLA STRATEGIA AL MERCATO =====================
+     Sta PRIMA della misura sul terminale, non dopo: quel numero — 4.986 barre,
+     zero divergenze — riguarda l'ultimo dei cinque passaggi (l'indicatore di
+     verifica), e senza sapere quali sono i cinque non si capisce di cosa sia
+     la prova. -->
+<section id="come-funziona">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 data-i18n="home.how.title">Dalla strategia al mercato, in cinque passaggi</h2>
+      <p class="lead" data-i18n="home.how.lead">
+        Nessuno dei cinque è una scatola chiusa: a ogni passaggio l'applicazione
+        dice con quali numeri sta lavorando, e dove invece si ferma.
+      </p>
+    </header>
+
+    <div class="flow">
+      <div class="flow-step">
+        <span class="flow-n">1</span>
+        <h3 data-i18n="home.how.s1.t">Costruisci</h3>
+        <p data-i18n="home.how.s1.b">A blocchi o in codice: ingresso, filtri, rischio, gestione e uscita. Anche chiedendolo all'assistente.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-n">2</span>
+        <h3 data-i18n="home.how.s2.t">Misuri</h3>
+        <p data-i18n="home.how.s2.b">Backtest al lordo e al netto di spread, commissioni, slippage e swap, con il conto dei segnali che non sono diventati trade.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-n">3</span>
+        <h3 data-i18n="home.how.s3.t">Ottimizzi</h3>
+        <p data-i18n="home.how.s3.b">Migliaia di combinazioni e walk-forward, con un quarto dello storico chiuso fino alla verifica finale.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-n">4</span>
+        <h3 data-i18n="home.how.s4.t">Esporti</h3>
+        <p data-i18n-html="home.how.s4.b">Un file <code>.mq5</code>, oppure il motivo per cui non è traducibile.</p>
+      </div>
+      <div class="flow-step">
+        <span class="flow-n">5</span>
+        <h3 data-i18n="home.how.s5.t">Verifichi</h3>
+        <p data-i18n="home.how.s5.b">L'EA parte su MetaTrader&nbsp;5 e dichiara con quali numeri sta girando.</p>
+      </div>
+    </div>
+
+    <!-- Il Chart vero della 1.4.1 (schermata 01), prima dei due riquadri sui
+         Concetti: sono le logiche che si vedono disegnate qui. -->
+    <figure class="shot shot-chart">
+      <div class="shot-frame">
+        <picture>
+          <source type="image/avif" srcset="assets/img/app/chart-oro-m15-800.avif 800w, assets/img/app/chart-oro-m15-1600.avif 1600w, assets/img/app/chart-oro-m15-2400.avif 2400w" sizes="(max-width: 1160px) 100vw, 1120px">
+          <img src="assets/img/app/chart-oro-m15-1600.webp" srcset="assets/img/app/chart-oro-m15-800.webp 800w, assets/img/app/chart-oro-m15-1600.webp 1600w, assets/img/app/chart-oro-m15-2400.webp 2400w" sizes="(max-width: 1160px) 100vw, 1120px"
+               width="1680" height="1050" alt="Il grafico a candele dell'oro in M15 nella piattaforma, con la nuvola EMA Trend Cloud, le Bande di Bollinger e l'ADX in un pannello sotto." data-i18n-attr="alt:home.chart.alt" loading="lazy" decoding="async">
+        </picture>
+      </div>
+      <figcaption data-i18n="home.chart.cap">Il Chart: oro in M15 con EMA Trend Cloud, Bande di Bollinger e l'ADX in un pannello sotto. Fino a quattro grafici affiancati e sincronizzati, strumenti di disegno e profili da salvare.</figcaption>
+    </figure>
+
+    <!-- Le due cose che il percorso non dice. Sono disegnate, non raccontate:
+         un Concetto è un file con un contratto, e il modo più corto di dirlo
+         è farlo vedere. Ciò che compare dentro i due pannelli è codice —
+         `PARAMS`, `long`, i nomi dei file — e il codice non si traduce:
+         restano uguali in italiano e in inglese, come nell'applicazione.
+         Il contratto è quello vero della 1.4.1 (PARAMS a dizionario con
+         default e tipo, `long()`/`short()` per le condizioni). Dalla 1.0 i
+         Concetti in dotazione non ci sono più: l'elenco parte vuoto. -->
+    <div class="feat-pair">
+
+      <article class="feat">
+        <div class="feat-art" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-bar">
+              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
+              <span class="mock-name">rottura_massimo.py</span>
+            </div>
+            <pre class="mock-code"><span class="c-k">PLUGIN_ID</span> = <span class="c-s">"rottura_massimo"</span>
+<span class="c-k">LABEL</span>     = <span class="c-s">"Rottura del massimo"</span>
+<span class="c-k">PARAMS</span>    = {
+    <span class="c-s">"period"</span>: {<span class="c-s">"default"</span>: <span class="c-n">20</span>, <span class="c-s">"type"</span>: <span class="c-s">"int"</span>},
+}
+
+<span class="c-d">def</span> <span class="c-f">long</span>(df, params):
+    <span class="c-c">...</span></pre>
+          </div>
+          <div class="chips">
+            <span class="chip">rottura_massimo</span>
+            <span class="chip chip-ok" data-i18n="home.feat.ind.ok">✓ Validato</span>
+            <span class="chip chip-new" data-i18n="home.feat.ind.chip">+ il tuo</span>
+          </div>
+        </div>
+        <h3 data-i18n="home.feat.ind.t">Le tue logiche, in Python</h3>
+        <p data-i18n="home.feat.ind.b">
+          Un Concetto è un tuo indicatore o una tua condizione: un file Python
+          con un contratto dichiarato, cioè nome, parametri e la funzione che lo
+          calcola. Non c'è un elenco chiuso da cui scegliere, e l'elenco parte
+          vuoto. Prima di entrare in una Strategia ogni Concetto passa la prova
+          anti look-ahead: se guarda le barre future, non si usa.
+        </p>
+      </article>
+
+      <article class="feat">
+        <div class="feat-art" aria-hidden="true">
+          <div class="mock">
+            <div class="mock-bar">
+              <span class="mock-name mock-name-lead" data-i18n="home.feat.ai.panel">Prompt per l'AI</span>
+              <span class="mock-btn" data-i18n="home.feat.ai.copy">Copia prompt</span>
+            </div>
+            <div class="mock-body">
+              <div class="pblock">
+                <span class="ptag" data-i18n="home.feat.ai.tag1">il contratto</span>
+                <span class="pline w90"></span><span class="pline w70"></span>
+              </div>
+              <div class="pblock">
+                <span class="ptag" data-i18n="home.feat.ai.tag2">il codice attuale</span>
+                <span class="pline w80"></span><span class="pline w95"></span><span class="pline w55"></span>
+              </div>
+              <div class="pblock pblock-you">
+                <span class="ptag ptag-you" data-i18n="home.feat.ai.tag3">la tua richiesta</span>
+                <span class="pline pline-you w85"></span>
+              </div>
+            </div>
+          </div>
+          <p class="feat-note" data-i18n="home.feat.ai.note">
+            Lo incolli nella tua AI, oppure lo chiedi all'assistente
+          </p>
+        </div>
+        <h3 data-i18n="home.feat.ai.t">Scritti con l'AI che preferisci</h3>
+        <p data-i18n="home.feat.ai.b">
+          «Copia prompt» compone il testo da incollare nella tua AI: il
+          contratto da rispettare, il codice di partenza e la tua richiesta.
+          Oppure lo chiedi all'assistente, che crea il Concetto dentro la
+          piattaforma dopo la tua conferma. In tutti e due i casi passa la
+          stessa validazione.
+        </p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== L'ASSISTENTE AI =====================
+     La sequenza delle schermate 09–14 della 1.4.1, vissuta come se si usasse
+     l'app mentre si scorre. Il pannello dell'assistente è RICREATO in HTML
+     (testi, colori e misure ricopiati dalle schermate 09, 10 e 11); tutto il
+     resto sono le schermate vere, mai ritoccate: solo ritagliate e
+     ridimensionate (tools/immagini-app.py). Ciò che si vede è FUNZIONE PURA
+     dello scorrimento — assets/assistente.js — e risalendo torna indietro.
+
+     Su telefono lo schermo resta orizzontale e al centro, come chiesto: la
+     camera si avvicina alla parte dove succede qualcosa, e il passo in corso
+     si legge sotto.
+
+     Senza JavaScript, o con animazioni ridotte, la pista non c'è: restano i
+     sei passi in colonna, ciascuno con la sua schermata ferma.
+
+     ⚠️ Nelle didascalie solo i numeri dell'oro, 2018 – luglio 2023: 37 trade,
+     +7,05 R al netto dei costi FTMO, +12,52 R al lordo, drawdown massimo
+     −3,5 R. La riga «Strategia dimostrativa…» non si toglie. -->
+<section class="ai" id="assistente">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-i18n="home.ai.eyebrow">Assistente AI</p>
+      <h2 data-i18n="home.ai.title">Da una frase a un backtest vero</h2>
+      <p class="lead" data-i18n="home.ai.lead">
+        L'assistente lavora dentro SpaceQuant mentre lo guardi: scrive la
+        Strategia in codice, la valida, ti chiede conferma, lancia il backtest e
+        ti dice com'è andata. Anche quello che non va.
+      </p>
+    </header>
+  </div>
+
+  <div class="ai-track" id="ai-track">
+    <div class="ai-stage">
+      <div class="ai-layout">
+        <ol class="ai-steps" id="ai-steps">
+          <li class="ai-step" data-step="1">
+            <h3 class="ai-step-head"><span class="ai-step-n">1</span><span data-i18n="home.ai.s1.t">Apri l'assistente</span></h3>
+            <div class="ai-step-bw"><p class="ai-step-b" data-i18n="home.ai.s1.b">Un pannello si apre a destra, su ogni pagina. Funziona con Claude Code installato sul tuo computer e con il tuo abbonamento Claude: niente chiavi API, e SpaceQuant non ti fa pagare a consumo. È facoltativo.</p></div>
+            <figure class="ai-fig">
+              <picture>
+                <source type="image/avif" srcset="assets/img/app/ai-1-pannello-800.avif 800w, assets/img/app/ai-1-pannello-1600.avif 1600w, assets/img/app/ai-1-pannello-2400.avif 2400w" sizes="(max-width: 820px) 100vw, 1120px">
+                <img src="assets/img/app/ai-1-pannello-1600.webp" srcset="assets/img/app/ai-1-pannello-800.webp 800w, assets/img/app/ai-1-pannello-1600.webp 1600w, assets/img/app/ai-1-pannello-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 1120px"
+                     width="1680" height="1050" alt="L'app SpaceQuant sulla pagina Strategia, con il pannello dell'assistente aperto a destra: «Su cosa lavoriamo?» e quattro proposte." data-i18n-attr="alt:home.ai.alt1" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </li>
+          <li class="ai-step" data-step="2">
+            <h3 class="ai-step-head"><span class="ai-step-n">2</span><span data-i18n="home.ai.s2.t">Descrivi la strategia a parole</span></h3>
+            <div class="ai-step-bw"><p class="ai-step-b" data-i18n="home.ai.s2.b">L'assistente scrive il codice Python, lo controlla e lo valida contro il look-ahead. Prima di salvare mostra un riepilogo scritto dalla piattaforma: senza il tuo sì non si salva niente.</p></div>
+            <figure class="ai-fig">
+              <picture>
+                <source type="image/avif" srcset="assets/img/app/ai-2-conferma-800.avif 800w, assets/img/app/ai-2-conferma-1600.avif 1600w, assets/img/app/ai-2-conferma-2400.avif 2400w" sizes="(max-width: 820px) 100vw, 1120px">
+                <img src="assets/img/app/ai-2-conferma-1600.webp" srcset="assets/img/app/ai-2-conferma-800.webp 800w, assets/img/app/ai-2-conferma-1600.webp 1600w, assets/img/app/ai-2-conferma-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 1120px"
+                     width="1680" height="1050" alt="Nella chat la richiesta di creare la Strategia «Trend oro e GBPJPY»; sotto, i passi dell'assistente e la scheda di conferma con Annulla e Conferma." data-i18n-attr="alt:home.ai.alt2" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </li>
+          <li class="ai-step" data-step="3">
+            <h3 class="ai-step-head"><span class="ai-step-n">3</span><span data-i18n="home.ai.s3.t">La Strategia prende forma</span></h3>
+            <div class="ai-step-bw"><p class="ai-step-b" data-i18n="home.ai.s3.b">Il grafico mostra i trade; accanto ci sono il codice e la sua spiegazione in parole. Per lanciare il backtest serve una seconda conferma.</p></div>
+            <figure class="ai-fig">
+              <picture>
+                <source type="image/avif" srcset="assets/img/app/ai-3-strategia-800.avif 800w, assets/img/app/ai-3-strategia-1600.avif 1600w, assets/img/app/ai-3-strategia-2400.avif 2400w" sizes="(max-width: 820px) 100vw, 1120px">
+                <img src="assets/img/app/ai-3-strategia-1600.webp" srcset="assets/img/app/ai-3-strategia-800.webp 800w, assets/img/app/ai-3-strategia-1600.webp 1600w, assets/img/app/ai-3-strategia-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 1120px"
+                     width="1680" height="1050" alt="La Strategia in codice aperta: a sinistra il grafico dell'oro in D1 con i trade, al centro il codice Python validato, a destra la richiesta di conferma per lanciare il backtest." data-i18n-attr="alt:home.ai.alt3" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </li>
+          <li class="ai-step" data-step="4">
+            <h3 class="ai-step-head"><span class="ai-step-n">4</span><span data-i18n="home.ai.s4.t">Il resoconto, senza abbellimenti</span></h3>
+            <div class="ai-step-bw"><p class="ai-step-b" data-i18n="home.ai.s4.b">Sull'oro, 37 trade e +7,05 R al netto dei costi FTMO. E l'assistente dice anche cosa indebolisce il risultato: pochi trade, e lo swap che pesa sulle posizioni tenute a lungo.</p></div>
+            <figure class="ai-fig">
+              <picture>
+                <source type="image/avif" srcset="assets/img/app/ai-4-resoconto-800.avif 800w, assets/img/app/ai-4-resoconto-1600.avif 1600w, assets/img/app/ai-4-resoconto-2400.avif 2400w" sizes="(max-width: 820px) 100vw, 1120px">
+                <img src="assets/img/app/ai-4-resoconto-1600.webp" srcset="assets/img/app/ai-4-resoconto-800.webp 800w, assets/img/app/ai-4-resoconto-1600.webp 1600w, assets/img/app/ai-4-resoconto-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 1120px"
+                     width="1680" height="1050" alt="La pagina Backtest con la Strategia testata e, nel pannello, il resoconto dell'assistente: 37 trade sull'oro, +7,05 R al netto dei costi, e cosa indebolisce il risultato." data-i18n-attr="alt:home.ai.alt4" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </li>
+          <li class="ai-step" data-step="5">
+            <h3 class="ai-step-head"><span class="ai-step-n">5</span><span data-i18n="home.ai.s5.t">Lordo e netto, accanto al grafico</span></h3>
+            <div class="ai-step-bw"><p class="ai-step-b" data-i18n="home.ai.s5.b">Il risultato in R: +12,52 R al lordo, +7,05 R al netto di tutti i costi. Ogni numero dice su quale base è calcolato.</p></div>
+            <figure class="ai-fig">
+              <picture>
+                <source type="image/avif" srcset="assets/img/app/ai-5-risultati-800.avif 800w, assets/img/app/ai-5-risultati-1600.avif 1600w, assets/img/app/ai-5-risultati-2400.avif 2400w" sizes="(max-width: 820px) 100vw, 1120px">
+                <img src="assets/img/app/ai-5-risultati-1600.webp" srcset="assets/img/app/ai-5-risultati-800.webp 800w, assets/img/app/ai-5-risultati-1600.webp 1600w, assets/img/app/ai-5-risultati-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 1120px"
+                     width="1680" height="1050" alt="I risultati del backtest accanto al grafico dei trade: +12,52 R al lordo e +7,05 R al netto di tutti i costi." data-i18n-attr="alt:home.ai.alt5" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </li>
+          <li class="ai-step" data-step="6">
+            <h3 class="ai-step-head"><span class="ai-step-n">6</span><span data-i18n="home.ai.s6.t">Equity e rendimenti, periodo per periodo</span></h3>
+            <div class="ai-step-bw"><p class="ai-step-b" data-i18n="home.ai.s6.b">La curva al netto dei costi e i rendimenti mese per mese, trimestre per trimestre e anno per anno. Drawdown massimo: −3,5 R al netto dei costi.</p></div>
+            <figure class="ai-fig">
+              <picture>
+                <source type="image/avif" srcset="assets/img/app/ai-6-equity-800.avif 800w, assets/img/app/ai-6-equity-1600.avif 1600w, assets/img/app/ai-6-equity-2400.avif 2400w" sizes="(max-width: 820px) 100vw, 1120px">
+                <img src="assets/img/app/ai-6-equity-1600.webp" srcset="assets/img/app/ai-6-equity-800.webp 800w, assets/img/app/ai-6-equity-1600.webp 1600w, assets/img/app/ai-6-equity-2400.webp 2400w" sizes="(max-width: 820px) 100vw, 1120px"
+                     width="1680" height="1050" alt="La curva dell'equity al netto dei costi e i rendimenti mensili, trimestrali e annuali, con sotto il verdetto sull'overfitting." data-i18n-attr="alt:home.ai.alt6" loading="lazy" decoding="async">
+              </picture>
+            </figure>
+          </li>
+        </ol>
+
+        <div class="ai-view">
+          <div class="ai-screen" id="ai-screen" aria-hidden="true">
+            <div class="ai-canvas" id="ai-canvas">
+              <picture class="ai-l ai-l-sx" data-l="vuota">
+                <source type="image/avif" srcset="assets/img/app/ai-base-vuota-800.avif 800w, assets/img/app/ai-base-vuota-1600.avif 1600w, assets/img/app/ai-base-vuota-2400.avif 2400w" sizes="(max-width: 820px) 260vw, 110vw">
+                <img src="assets/img/app/ai-base-vuota-1600.webp" srcset="assets/img/app/ai-base-vuota-800.webp 800w, assets/img/app/ai-base-vuota-1600.webp 1600w, assets/img/app/ai-base-vuota-2400.webp 2400w" sizes="(max-width: 820px) 260vw, 110vw"
+                     width="1246" height="1050" alt="" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ai-l ai-l-sx" data-l="strategia">
+                <source type="image/avif" srcset="assets/img/app/ai-base-strategia-800.avif 800w, assets/img/app/ai-base-strategia-1600.avif 1600w, assets/img/app/ai-base-strategia-2400.avif 2400w" sizes="(max-width: 820px) 260vw, 110vw">
+                <img src="assets/img/app/ai-base-strategia-1600.webp" srcset="assets/img/app/ai-base-strategia-800.webp 800w, assets/img/app/ai-base-strategia-1600.webp 1600w, assets/img/app/ai-base-strategia-2400.webp 2400w" sizes="(max-width: 820px) 260vw, 110vw"
+                     width="1246" height="1050" alt="" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ai-l" data-l="resoconto">
+                <source type="image/avif" srcset="assets/img/app/ai-4-resoconto-800.avif 800w, assets/img/app/ai-4-resoconto-1600.avif 1600w, assets/img/app/ai-4-resoconto-2400.avif 2400w" sizes="(max-width: 820px) 260vw, 110vw">
+                <img src="assets/img/app/ai-4-resoconto-1600.webp" srcset="assets/img/app/ai-4-resoconto-800.webp 800w, assets/img/app/ai-4-resoconto-1600.webp 1600w, assets/img/app/ai-4-resoconto-2400.webp 2400w" sizes="(max-width: 820px) 260vw, 110vw"
+                     width="1680" height="1050" alt="" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ai-l" data-l="risultati">
+                <source type="image/avif" srcset="assets/img/app/ai-5-risultati-800.avif 800w, assets/img/app/ai-5-risultati-1600.avif 1600w, assets/img/app/ai-5-risultati-2400.avif 2400w" sizes="(max-width: 820px) 260vw, 110vw">
+                <img src="assets/img/app/ai-5-risultati-1600.webp" srcset="assets/img/app/ai-5-risultati-800.webp 800w, assets/img/app/ai-5-risultati-1600.webp 1600w, assets/img/app/ai-5-risultati-2400.webp 2400w" sizes="(max-width: 820px) 260vw, 110vw"
+                     width="1680" height="1050" alt="" loading="lazy" decoding="async">
+              </picture>
+              <picture class="ai-l" data-l="equity">
+                <source type="image/avif" srcset="assets/img/app/ai-6-equity-800.avif 800w, assets/img/app/ai-6-equity-1600.avif 1600w, assets/img/app/ai-6-equity-2400.avif 2400w" sizes="(max-width: 820px) 260vw, 110vw">
+                <img src="assets/img/app/ai-6-equity-1600.webp" srcset="assets/img/app/ai-6-equity-800.webp 800w, assets/img/app/ai-6-equity-1600.webp 1600w, assets/img/app/ai-6-equity-2400.webp 2400w" sizes="(max-width: 820px) 260vw, 110vw"
+                     width="1680" height="1050" alt="" loading="lazy" decoding="async">
+              </picture>
+              <!-- Il pannello dell'assistente, RICREATO: testi e misure dalle
+                   schermate 09, 10 e 11 (finestra di 1680×1050 punti). Resta in
+                   italiano anche nel sito inglese, come l'app. -->
+              <div class="aip" id="aip">
+                <div class="aip-head">
+                  <span class="aip-spark"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3.5l1.6 4.4 4.4 1.6-4.4 1.6L10 15.5l-1.6-4.4L4 9.5l4.4-1.6z"/><path d="M18 13.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/><path d="M18.5 3v3M17 4.5h3"/></svg></span><span class="aip-title">Assistente</span>
+                  <span class="aip-ico" style="left:298px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3.5 2"/></svg></span>
+                  <span class="aip-ico aip-ico-on" style="left:328px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.4 2.6a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></span>
+                  <span class="aip-ico" style="left:358px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><rect x="12" y="12" width="6.5" height="4.5" rx="1"/></svg></span>
+                  <span class="aip-ico" style="left:388px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg></span>
+                </div>
+                <div class="aip-chat">
+                  <div class="aip-welcome" id="aip-welcome">
+                    <svg class="aip-logo" viewBox="0 0 40 16" width="40" height="16" aria-hidden="true"><defs><linearGradient id="aip-g" x1="0" x2="1"><stop offset="0" stop-color="#3b6ef5"/><stop offset=".55" stop-color="#7b3fe4"/><stop offset="1" stop-color="#e0489f"/></linearGradient></defs><path d="M1 15C8 15 14 1.5 20 1.5S32 15 39 15" stroke="url(#aip-g)" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>
+                    <p class="aip-q">Su cosa lavoriamo?</p>
+                    <p class="aip-ctx">Ricerca Intraday · Strategia</p>
+                    <p class="aip-chips"><span>Crea un Concetto</span><span>Strategia in codice</span><br><span>Ottimizza una Strategia</span><span>Com'è andato l'ultimo backtest?</span></p>
+                    <p class="aip-hint">L'assistente lavora dentro la piattaforma e ti porta sulle<br>pagine mentre lo fa. Prima di salvare o lanciare qualcosa ti<br>chiede conferma qui.</p>
+                  </div>
+                  <div class="aip-flow" id="aip-flow">
+                  <div class="aip-i aip-bubble" data-k="bubble"><span>Crea una strategia in codice di trend following su</span><span>oro (XAUUSD) e GBPJPY in D1, e chiamala «Trend</span><span>oro e GBPJPY». Solo long: entra quando la</span><span>chiusura supera per la prima volta il massimo delle</span><span>20 barre precedenti e sta sopra la media</span><span>esponenziale a 200 barre. Stop a 2 ATR (14) sotto</span><span>la chiusura del segnale, target a 4R, e da 1R in poi</span><span>lo stop segue il prezzo a 3 ATR. Chiusura</span><span>comunque dopo 120 barre. Poi lancia il backtest</span><span>dal 2018 e dimmi in breve com'è andata.</span></div>
+                  <div class="aip-i aip-who" data-k="who">Claude · Opus 5.5</div>
+                  <div class="aip-i aip-row aip-think" data-k="r0"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 .5 5.5A3.5 3.5 0 0 0 9 18a3 3 0 0 0 3 2V5z"/><path d="M12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1-.5 5.5A3.5 3.5 0 0 1 15 18a3 3 0 0 1-3 2"/><path d="M8.5 9.5c1 .3 2 .1 3.5-1M15.5 9.5c-1 .3-2 .1-3.5-1M9 14c1-.6 2-.6 3 0M15 14c-1-.6-2-.6-3 0"/></svg><span>Ragionamento</span></div>
+                  <div class="aip-i aip-row aip-tool" data-k="r1"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>prompt strategia in codice</span></div>
+                  <div class="aip-i aip-row aip-tool" data-k="r2"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>elenco mercati</span></div>
+                  <div class="aip-i aip-row aip-think" data-k="r3"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 .5 5.5A3.5 3.5 0 0 0 9 18a3 3 0 0 0 3 2V5z"/><path d="M12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1-.5 5.5A3.5 3.5 0 0 1 15 18a3 3 0 0 1-3 2"/><path d="M8.5 9.5c1 .3 2 .1 3.5-1M15.5 9.5c-1 .3-2 .1-3.5-1M9 14c1-.6 2-.6 3 0M15 14c-1-.6-2-.6-3 0"/></svg><span>Ragionamento</span></div>
+                  <div class="aip-i aip-row aip-tool" data-k="r4"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>scheda mercato</span></div>
+                  <div class="aip-i aip-row aip-tool" data-k="r5"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>scheda mercato</span></div>
+                  <div class="aip-i aip-row aip-think" data-k="r6"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 .5 5.5A3.5 3.5 0 0 0 9 18a3 3 0 0 0 3 2V5z"/><path d="M12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1-.5 5.5A3.5 3.5 0 0 1 15 18a3 3 0 0 1-3 2"/><path d="M8.5 9.5c1 .3 2 .1 3.5-1M15.5 9.5c-1 .3-2 .1-3.5-1M9 14c1-.6 2-.6 3 0M15 14c-1-.6-2-.6-3 0"/></svg><span>Ragionamento</span></div>
+                  <div class="aip-i aip-row aip-tool" data-k="r7"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>controlla strategia in codice</span></div>
+                  <div class="aip-i aip-row aip-tool" data-k="r8"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>valida strategia in codice</span></div>
+                  <div class="aip-i aip-card aip-card1" data-k="card1">
+                    <p class="aip-ct"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9.5-4-1.8-7-5.2-7-9.5V6z"/></svg>Creare la Strategia in codice «Trend oro e GBPJPY»?</p>
+                    <ul>
+                      <li>Mercati: XAUUSD, GBPJPY · timeframe D1</li>
+                      <li>Periodo: dal 2018-01-01 al confine del vault</li>
+                      <li>Conto dei costi: FTMO (preimpostato); rischio 1% del<br>capitale per trade, un trade alla volta (come una Strategia<br>nuova dall'editor)</li>
+                      <li>Si salva nel progetto come «trend_oro_e_gbpjpy». Si<br>cancella come ogni Strategia (va nel cestino).</li>
+                    </ul>
+                    <p class="aip-code"><i></i>Il codice (113 righe)</p>
+                    <p class="aip-btns"><span class="aip-no">Annulla</span><span class="aip-yes" data-k="yes1">Conferma</span></p>
+                    <p class="aip-ok">Confermata.</p>
+                  </div>
+                  <div class="aip-i aip-pill" data-k="pill1"><i></i>Aspetta la tua conferma</div>
+                  <div class="aip-i aip-row aip-tool" data-k="crea"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>crea strategia in codice</span></div>
+                  <div class="aip-i aip-nav" data-k="nav"><svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg><em>Apro la Strategia «Trend oro e GBPJPY».</em><span class="aip-open">Apri la Strategia</span></div>
+                  <div class="aip-i aip-row aip-wait" data-k="wait"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M21 12a9 9 0 1 1-6.2-8.6"/></svg><span>Sta ragionando...</span></div>
+                  <div class="aip-i aip-card aip-card2" data-k="card2">
+                    <p class="aip-ct"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2"><path d="M12 3l7 3v5.5c0 4.3-3 7.7-7 9.5-4-1.8-7-5.2-7-9.5V6z"/></svg>Lanciare il backtest di «trend_oro_e_gbpjpy»?</p>
+                    <ul>
+                      <li>Gira sul periodo della Strategia, fino al confine del vault.</li>
+                      <li>Conta come un tentativo nel registro dei tentativi, per ogni<br>mercato (entra nel Deflated Sharpe).</li>
+                      <li>Il risultato salvato prima, se c'è, viene sostituito dal nuovo.</li>
+                      <li>«Ferma» nella chat ferma anche questo backtest.</li>
+                    </ul>
+                    <p class="aip-btns"><span class="aip-no">Annulla</span><span class="aip-yes" data-k="yes2">Conferma</span></p>
+                    <p class="aip-ok">Confermata.</p>
+                  </div>
+                  <div class="aip-i aip-pill" data-k="pill2"><i></i>Aspetta la tua conferma</div>
+                  </div>
+                </div>
+                <div class="aip-input" id="aip-input">
+                  <div class="aip-ta"><span class="aip-ph">Chiedi all'assistente...</span><span class="aip-typed" id="aip-typed"></span></div>
+                  <span class="aip-plus"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span><span class="aip-mic"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+                  <p class="aip-foot"><span class="aip-sel aip-cc" style="left:71px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9"/></svg><i></i>Claude Code<svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span><span class="aip-sel" style="left:205px">Opus 5.5<svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span><span class="aip-sel" style="left:286px"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 0 0-5.6-1.5A3 3 0 0 0 4 8a3 3 0 0 0 .5 5.5A3.5 3.5 0 0 0 9 18a3 3 0 0 0 3 2V5z"/><path d="M12 5a3 3 0 0 1 5.6-1.5A3 3 0 0 1 20 8a3 3 0 0 1-.5 5.5A3.5 3.5 0 0 1 15 18a3 3 0 0 1-3 2"/><path d="M8.5 9.5c1 .3 2 .1 3.5-1M15.5 9.5c-1 .3-2 .1-3.5-1M9 14c1-.6 2-.6 3 0M15 14c-1-.6-2-.6-3 0"/></svg>Auto<svg viewBox="0 0 24 24" width="9" height="9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M6 9l6 6 6-6"/></svg></span></p>
+                  <span class="aip-send"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4"><path d="M12 19V5M6 11l6-6 6 6"/></svg></span><span class="aip-stop"><i></i></span>
+                </div>
+                <p class="aip-disc">Quello che scrivi, gli allegati e i dati che l'assistente legge vanno ad Anthropic<br>tramite il tuo Claude Code.</p>
+              </div>
+              <picture class="ai-l ai-l-pann" data-l="pannello">
+                <source type="image/avif" srcset="assets/img/app/ai-resoconto-pannello-420.avif 420w, assets/img/app/ai-resoconto-pannello-840.avif 840w" sizes="(max-width: 820px) 100vw, 480px">
+                <img src="assets/img/app/ai-resoconto-pannello-840.webp" srcset="assets/img/app/ai-resoconto-pannello-420.webp 420w, assets/img/app/ai-resoconto-pannello-840.webp 840w" sizes="(max-width: 820px) 100vw, 480px"
+                     width="420" height="1026" alt="" loading="lazy" decoding="async">
+              </picture>
+              <div class="ai-cursor" id="ai-cursor">
+                <i class="ai-ring"></i>
+                <svg viewBox="0 0 14 21" width="14" height="21"><path d="M1 1v16.5l4-3.8 2.6 6 2.6-1.1-2.6-5.9 5.6-.2z" fill="#111" stroke="#fff" stroke-width="1.2" stroke-linejoin="round"/></svg>
+              </div>
+            </div>
+          </div>
+          <p class="ai-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="ai-demo" data-i18n="home.ai.demo">Strategia dimostrativa: i risultati passati, anche di backtest, non garantiscono quelli futuri.</p>
+    <p class="ai-note text-small t3" data-i18n="home.ai.note">
+      Oro (XAUUSD) in D1, dal 2018 a luglio 2023, dove comincia il vault.
+      Schermate e testi dell'app vera, versione 1.4.1. Quello che l'assistente
+      legge va al tuo servizio Claude, come dice il pannello stesso.
+    </p>
   </div>
 </section>
 
@@ -271,128 +635,207 @@
     </div>
 
     <p class="opt3d-note t3 text-small" data-i18n="home.opt.note">
-      Il punto in evidenza è la configurazione scelta. Gli assi sono i due
-      parametri esplorati.
+      Il punto in evidenza è la configurazione scelta; gli assi sono i due parametri esplorati. Fino a 50.000 combinazioni per campagna, tutte registrate. Il walk-forward ripete la ricerca su finestre consecutive, con un embargo fra le parti, fino al confine del vault.
     </p>
   </div>
 </section>
 
-<!-- ===================== DALLA STRATEGIA AL MERCATO =====================
-     Sta PRIMA della misura sul terminale, non dopo: quel numero — 4.986 barre,
-     zero divergenze — è la verifica dell'ultimo dei cinque passaggi, e senza
-     sapere quali sono i cinque non si capisce di cosa sia la prova. -->
-<section id="come-funziona">
+<!-- ===================== DATA ANALYST =====================
+     Schermate 02–06 della 1.4.1: una grande (la superficie di EURUSD con il
+     codice nascosto) e quattro più piccole. Sotto i 700 px le quattro
+     diventano una fila che scorre di lato, senza JavaScript. Nelle
+     didascalie solo i due numeri misurati che il materiale autorizza:
+     13,5 pip e 0,92. Le immagini sono in italiano, come l'app. -->
+<section class="bg-soft" id="analisi">
   <div class="wrap">
     <header class="sec-head">
-      <h2 data-i18n="home.how.title">Dalla strategia al mercato, in cinque passaggi</h2>
-      <p class="lead" data-i18n="home.how.lead">
-        Nessuno dei cinque è una scatola chiusa: a ogni passaggio l'applicazione
-        dice con quali numeri sta lavorando, e dove invece si ferma.
-      </p>
+      <p class="eyebrow" data-i18n="home.da.eyebrow">Data Analyst</p>
+      <h2 data-i18n="home.da.title">Qualunque analisi, anche in 3D</h2>
+      <p class="lead" data-i18n="home.da.lead">Un taccuino Python dentro il progetto, sulle barre di ogni mercato fino al confine del vault e sui trade dei tuoi backtest, con lordo e netto separati. Le celle le scrivi tu, oppure l'assistente: le scrive, le esegue e corregge da solo quelle che sbagliano.</p>
     </header>
 
-    <div class="flow">
-      <div class="flow-step">
-        <span class="flow-n">1</span>
-        <h3 data-i18n="home.how.s1.t">Costruisci</h3>
-        <p data-i18n="home.how.s1.b">Setup di ingresso, albero delle condizioni, uscite, gestione del rischio.</p>
+    <figure class="shot shot-big">
+      <div class="shot-frame">
+        <picture>
+          <source type="image/avif" srcset="assets/img/app/da-superficie-eurusd-800.avif 800w, assets/img/app/da-superficie-eurusd-1600.avif 1600w, assets/img/app/da-superficie-eurusd-2400.avif 2400w" sizes="(max-width: 1160px) 100vw, 1120px">
+          <img src="assets/img/app/da-superficie-eurusd-1600.webp" srcset="assets/img/app/da-superficie-eurusd-800.webp 800w, assets/img/app/da-superficie-eurusd-1600.webp 1600w, assets/img/app/da-superficie-eurusd-2400.webp 2400w" sizes="(max-width: 1160px) 100vw, 1120px"
+               width="1680" height="1050" alt="Il Data Analyst con il codice nascosto: a sinistra l'indice delle pagine dell'analisi, a destra tre numeri chiave e la superficie 3D del range medio di EURUSD per ora e giorno della settimana." data-i18n-attr="alt:home.da.alt3" loading="lazy" decoding="async">
+        </picture>
       </div>
-      <div class="flow-step">
-        <span class="flow-n">2</span>
-        <h3 data-i18n="home.how.s2.t">Misuri</h3>
-        <p data-i18n="home.how.s2.b">Backtest, con il conto dei segnali che non sono diventati trade — motivo per motivo.</p>
+      <figcaption data-i18n="home.da.cap3">Il range medio di un'ora di EURUSD per ora e giorno della settimana, in una superficie 3D che si ruota: 13,5 pip in media, da gennaio 2017 a maggio 2022. Il codice è nascosto: restano grafici e numeri.</figcaption>
+    </figure>
+
+    <div class="shot-strip">
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/da-taccuino-800.avif 800w, assets/img/app/da-taccuino-1600.avif 1600w, assets/img/app/da-taccuino-2400.avif 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px">
+            <img src="assets/img/app/da-taccuino-1600.webp" srcset="assets/img/app/da-taccuino-800.webp 800w, assets/img/app/da-taccuino-1600.webp 1600w, assets/img/app/da-taccuino-2400.webp 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px"
+                 width="1680" height="1050" alt="Il Data Analyst con il codice in vista: l'indice delle pagine, la domanda sulla volatilità di EURUSD e dell'oro e una cella Python che legge le barre orarie e disegna la superficie." data-i18n-attr="alt:home.da.alt2" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption data-i18n="home.da.cap2">Il taccuino: le pagine a sinistra, la domanda in alto, il codice Python sotto. «Nascondi il codice» lascia solo grafici e conclusioni.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/da-oro-ora-mese-800.avif 800w, assets/img/app/da-oro-ora-mese-1600.avif 1600w, assets/img/app/da-oro-ora-mese-2400.avif 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px">
+            <img src="assets/img/app/da-oro-ora-mese-1600.webp" srcset="assets/img/app/da-oro-ora-mese-800.webp 800w, assets/img/app/da-oro-ora-mese-1600.webp 1600w, assets/img/app/da-oro-ora-mese-2400.webp 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px"
+                 width="1680" height="1050" alt="La superficie 3D del range medio dell'oro per ora del giorno e mese dell'anno, con sotto il range anno per anno." data-i18n-attr="alt:home.da.alt4" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption data-i18n="home.da.cap4">L'oro per ora e mese dell'anno, in percentuale del prezzo, e sotto il range anno per anno.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/da-dispersione-3d-800.avif 800w, assets/img/app/da-dispersione-3d-1600.avif 1600w, assets/img/app/da-dispersione-3d-2400.avif 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px">
+            <img src="assets/img/app/da-dispersione-3d-1600.webp" srcset="assets/img/app/da-dispersione-3d-800.webp 800w, assets/img/app/da-dispersione-3d-1600.webp 1600w, assets/img/app/da-dispersione-3d-2400.webp 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px"
+                 width="1680" height="1050" alt="Una nuvola di punti in 3D: ogni punto è un giorno, con i rendimenti di EURUSD, oro e S&amp;P 500 sui tre assi e il colore che indica l'anno." data-i18n-attr="alt:home.da.alt5" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption data-i18n="home.da.cap5">Un punto per giorno in 3D: EURUSD, oro e S&amp;P 500, colorati per anno.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/da-correlazioni-800.avif 800w, assets/img/app/da-correlazioni-1600.avif 1600w, assets/img/app/da-correlazioni-2400.avif 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px">
+            <img src="assets/img/app/da-correlazioni-1600.webp" srcset="assets/img/app/da-correlazioni-800.webp 800w, assets/img/app/da-correlazioni-1600.webp 1600w, assets/img/app/da-correlazioni-2400.webp 2400w" sizes="(max-width: 699px) 86vw, (max-width: 1160px) 50vw, 550px"
+                 width="1680" height="1050" alt="La matrice delle correlazioni dei rendimenti giornalieri fra EURUSD, GBPUSD, oro, S&amp;P 500 e Nasdaq 100, e sotto la tabella delle statistiche dei rendimenti." data-i18n-attr="alt:home.da.alt6" loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <figcaption data-i18n="home.da.cap6">Le correlazioni dei rendimenti giornalieri fra cinque mercati: 0,92 fra S&amp;P 500 e Nasdaq 100. La tabella delle statistiche si scarica in CSV.</figcaption>
+      </figure>
+    </div>
+
+    <div class="punti">
+      <div class="punto">
+        <h3 data-i18n="home.da.p1.t">Plotly, anche in 3D</h3>
+        <p data-i18n="home.da.p1.b">Superfici, scatter 3D, heatmap, sankey e altri grafici interattivi, più figure matplotlib e tabelle ordinabili.</p>
       </div>
-      <div class="flow-step">
-        <span class="flow-n">3</span>
-        <h3 data-i18n="home.how.s3.t">Ottimizzi</h3>
-        <p data-i18n="home.how.s3.b">Migliaia di combinazioni, con in-sample e out-of-sample tenuti separati.</p>
+      <div class="punto">
+        <h3 data-i18n="home.da.p2.t">Pagine e PDF</h3>
+        <p data-i18n="home.da.p2.b">Un'analisi lunga si divide in pagine con un indice, e si esporta in PDF con o senza codice.</p>
       </div>
-      <div class="flow-step">
-        <span class="flow-n">4</span>
-        <h3 data-i18n="home.how.s4.t">Esporti</h3>
-        <p data-i18n-html="home.how.s4.b">Un file <code>.mq5</code>, oppure il motivo per cui non è traducibile.</p>
-      </div>
-      <div class="flow-step">
-        <span class="flow-n">5</span>
-        <h3 data-i18n="home.how.s5.t">Verifichi</h3>
-        <p data-i18n="home.how.s5.b">L'EA parte su MetaTrader&nbsp;5 e dichiara con quali numeri sta girando.</p>
+      <div class="punto">
+        <h3 data-i18n="home.da.p3.t">«Da qui a…»</h3>
+        <p data-i18n="home.da.p3.b">Un'analisi diventa il punto di partenza di una ricerca di Market Research, di uno Studio o di una Strategia in codice.</p>
       </div>
     </div>
 
-    <!-- Le due cose che il percorso non dice. Sono disegnate, non raccontate:
-         un indicatore è un file con un contratto, e il modo più corto di dirlo
-         è farlo vedere. Ciò che compare dentro i due pannelli è codice —
-         `PARAMS`, `compute`, i nomi dei file — e il codice non si traduce:
-         restano uguali in italiano e in inglese, come nell'applicazione. -->
-    <div class="feat-pair">
+    <p class="shot-note t3 text-small" data-i18n="home.da.note">Schermate vere dell'app, versione 1.4.1. I numeri sono misurati davvero, da gennaio 2017 a maggio 2022, prima del confine del vault.</p>
+  </div>
+</section>
 
-      <article class="feat">
-        <div class="feat-art" aria-hidden="true">
-          <div class="mock">
-            <div class="mock-bar">
-              <span class="mock-dot"></span><span class="mock-dot"></span><span class="mock-dot"></span>
-              <span class="mock-name">supertrend.py</span>
-            </div>
-            <pre class="mock-code"><span class="c-k">PLUGIN_ID</span> = <span class="c-s">"supertrend"</span>
-<span class="c-k">LABEL</span>     = <span class="c-s">"SuperTrend"</span>
-<span class="c-k">PARAMS</span>    = {<span class="c-s">"period"</span>: <span class="c-n">10</span>, <span class="c-s">"mult"</span>: <span class="c-n">3.0</span>}
-<span class="c-k">PLOT</span>      = {<span class="c-s">"pane"</span>: <span class="c-s">"price"</span>}
+<!-- ===================== BIBLIOTECA DEI PAPER =====================
+     Schermate 07–08, con copertine, titoli, autori e abstract SFOCATI da
+     tools/immagini-app.py: i paper sono di altri autori. «Genera paper» non
+     si nomina (non ancora provato nell'app installata). iCloud: una cartella
+     aperta da un computer alla volta, non una sincronizzazione. -->
+<section id="biblioteca">
+  <div class="wrap">
+    <header class="sec-head">
+      <p class="eyebrow" data-i18n="home.lib.eyebrow">Biblioteca dei paper</p>
+      <h2 data-i18n="home.lib.title">I paper che leggi, in un posto solo</h2>
+      <p class="lead" data-i18n="home.lib.lead">Trascini un PDF e il paper entra, con la miniatura della prima pagina. I doppioni si riconoscono dal file, dal DOI, da arXiv, da SSRN e dal titolo. L'AI lo legge, lo valuta e lo mette nella cartella giusta.</p>
+    </header>
 
-<span class="c-d">def</span> <span class="c-f">compute</span>(df, params):
-    <span class="c-c">...</span></pre>
-          </div>
-          <div class="chips">
-            <span class="chip">ema_trend</span>
-            <span class="chip">engulf</span>
-            <span class="chip">supertrend</span>
-            <span class="chip">roc</span>
-            <span class="chip chip-new" data-i18n="home.feat.ind.chip">+ il tuo</span>
-          </div>
+    <div class="shot-pair">
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/biblioteca-cartelle-800.avif 800w, assets/img/app/biblioteca-cartelle-1600.avif 1600w, assets/img/app/biblioteca-cartelle-2400.avif 2400w" sizes="(max-width: 859px) 100vw, (max-width: 1160px) 50vw, 550px">
+            <img src="assets/img/app/biblioteca-cartelle-1600.webp" srcset="assets/img/app/biblioteca-cartelle-800.webp 800w, assets/img/app/biblioteca-cartelle-1600.webp 1600w, assets/img/app/biblioteca-cartelle-2400.webp 2400w" sizes="(max-width: 859px) 100vw, (max-width: 1160px) 50vw, 550px"
+                 width="1680" height="1050" alt="La Biblioteca: a sinistra gli scaffali e le cartelle per argomento, a destra la griglia dei paper con le miniature, le stelle e, per un paper analizzato, i quattro punteggi dell'AI. Copertine e titoli sono sfocati." data-i18n-attr="alt:home.lib.alt1" loading="lazy" decoding="async">
+          </picture>
         </div>
-        <h3 data-i18n="home.feat.ind.t">Gli indicatori li aggiungi tu</h3>
-        <p data-i18n="home.feat.ind.b">
-          Un file con un contratto dichiarato: nome, parametri, come va
-          disegnato, la funzione che lo calcola. I tuoi e quelli in dotazione
-          stanno nello stesso posto e valgono uguale — non c'è un elenco chiuso
-          dal quale scegliere. Lo stesso vale per le condizioni della strategia.
-        </p>
-      </article>
-
-      <article class="feat">
-        <div class="feat-art" aria-hidden="true">
-          <div class="mock">
-            <div class="mock-bar">
-              <span class="mock-name mock-name-lead" data-i18n="home.feat.ai.panel">Prompt per l'AI</span>
-              <span class="mock-btn" data-i18n="home.feat.ai.copy">Copia</span>
-            </div>
-            <div class="mock-body">
-              <div class="pblock">
-                <span class="ptag" data-i18n="home.feat.ai.tag1">il contratto</span>
-                <span class="pline w90"></span><span class="pline w70"></span>
-              </div>
-              <div class="pblock">
-                <span class="ptag" data-i18n="home.feat.ai.tag2">il codice attuale</span>
-                <span class="pline w80"></span><span class="pline w95"></span><span class="pline w55"></span>
-              </div>
-              <div class="pblock pblock-you">
-                <span class="ptag ptag-you" data-i18n="home.feat.ai.tag3">la tua richiesta</span>
-                <span class="pline pline-you w85"></span>
-              </div>
-            </div>
-          </div>
-          <p class="feat-note" data-i18n="home.feat.ai.note">
-            Incolli dove vuoi · rileggi · salvi tu
-          </p>
+        <figcaption data-i18n="home.lib.cap1">Gli scaffali e le cartelle per argomento, con le tue stelle e, per i paper analizzati, i quattro punteggi dell'AI.</figcaption>
+      </figure>
+      <figure class="shot">
+        <div class="shot-frame">
+          <picture>
+            <source type="image/avif" srcset="assets/img/app/biblioteca-paper-800.avif 800w, assets/img/app/biblioteca-paper-1600.avif 1600w, assets/img/app/biblioteca-paper-2400.avif 2400w" sizes="(max-width: 859px) 100vw, (max-width: 1160px) 50vw, 550px">
+            <img src="assets/img/app/biblioteca-paper-1600.webp" srcset="assets/img/app/biblioteca-paper-800.webp 800w, assets/img/app/biblioteca-paper-1600.webp 1600w, assets/img/app/biblioteca-paper-2400.webp 2400w" sizes="(max-width: 859px) 100vw, (max-width: 1160px) 50vw, 550px"
+                 width="1680" height="1050" alt="La pagina di un paper nella Biblioteca: i quattro punteggi su 10, il giudizio dell'AI, il tuo voto in stelle, la cartella e l'elenco delle sezioni dell'analisi. Copertina, titolo e abstract sono sfocati." data-i18n-attr="alt:home.lib.alt2" loading="lazy" decoding="async">
+          </picture>
         </div>
-        <h3 data-i18n="home.feat.ai.t">E per scriverli, l'AI prepara il lavoro</h3>
-        <p data-i18n="home.feat.ai.b">
-          L'applicazione compone il testo da incollare: il contratto da
-          rispettare, il codice di partenza e la tua richiesta. Quello che torna
-          lo rileggi e lo salvi tu. SpaceQuant non chiama nessun servizio per
-          conto suo e non applica niente al posto tuo.
-        </p>
-      </article>
+        <figcaption data-i18n="home.lib.cap2">La pagina di un paper: quattro punteggi su 10, il giudizio e le sezioni dell'analisi. Le tue stelle restano separate dal voto dell'AI.</figcaption>
+      </figure>
+    </div>
 
+    <div class="punti punti-4">
+      <div class="punto">
+        <h3 data-i18n="home.lib.p1.t">L'analisi dell'AI</h3>
+        <p data-i18n="home.lib.p1.b">Solidità scientifica, utilità per la ricerca quantitativa, applicabilità al trading e facilità di test, un verdetto e le cose da provare. Il modello d'analisi si può personalizzare.</p>
+      </div>
+      <div class="punto">
+        <h3 data-i18n="home.lib.p2.t">Dal paper al test</h3>
+        <p data-i18n="home.lib.p2.b">Ogni idea da testare apre una ricerca di Market Research, uno Studio o un'analisi del Data Analyst.</p>
+      </div>
+      <div class="punto">
+        <h3 data-i18n="home.lib.p3.t">Dove vuoi tu</h3>
+        <p data-i18n="home.lib.p3.b">In una cartella scelta da te, anche su iCloud Drive per aprirla da più computer, uno alla volta: non è una sincronizzazione automatica.</p>
+      </div>
+      <div class="punto">
+        <h3 data-i18n="home.lib.p4.t">Una cartella in un file</h3>
+        <p data-i18n="home.lib.p4.b">Si condivide come file .sqb: chi lo riceve vede prima cosa entra, con i doppioni riconosciuti. Note e stelle viaggiano solo se le includi.</p>
+      </div>
+    </div>
+
+    <p class="shot-note t3 text-small" data-i18n="home.lib.note">Copertine, titoli e abstract sono sfocati: sono paper di altri autori.</p>
+  </div>
+</section>
+
+<!-- ===================== TUTTO IL RESTO =====================
+     Schede brevi, senza immagini, per le funzioni che il sito non nominava
+     (FUNZIONI.md, «Cosa il sito attuale non dice ancora»). Ogni scheda porta
+     con sé il proprio limite quando FUNZIONI.md lo chiede: niente azioni,
+     futures o cripto; regole prop rispettate dove si può; il monitoraggio
+     non è trading dal vivo. -->
+<section class="resto" id="tutto">
+  <div class="wrap">
+    <header class="sec-head">
+      <h2 data-i18n="home.more.title">E poi, tutto il resto</h2>
+      <p class="lead" data-i18n="home.more.lead">Le altre pagine della piattaforma, in breve. Ognuna dice con quali dati lavora e dove si ferma.</p>
+    </header>
+
+    <div class="grid resto-grid">
+      <article class="card">
+        <h3 data-i18n="home.more.c1.t">Costi veri, lordo e netto</h3>
+        <p data-i18n="home.more.c1.b">Spread misurato anno per anno nei conti Dukascopy e FTMO, commissioni, slippage e swap con il triplo del mercoledì, al cambio storico della valuta del conto. Un costo non dichiarato resta zero, e il risultato lo dice.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c2.t">34 mercati, più i tuoi CSV</h3>
+        <p data-i18n="home.more.c2.b">Storico al minuto da Dukascopy, scaricato sul tuo disco: forex, oro, argento e indici azionari, ognuno con il referto dei giorni mancanti. Oppure i tuoi dati da un CSV. Niente azioni singole, futures o cripto.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c3.t">Strategia a blocchi o in codice</h3>
+        <p data-i18n="home.more.c3.b">Mentre scrivi, il grafico accanto mostra segnali, entrate e uscite. Il backtest gira dal vivo sul motore vero, e il Replay lo ripercorre barra per barra senza mai mostrare il futuro.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c4.t">Dati esterni point-in-time</h3>
+        <p data-i18n="home.more.c4.b">Calendario economico, tassi, banche centrali e calendari di borsa, ognuno con l'orario in cui il dato è diventato pubblico: un backtest lo vede solo da quel momento. Il calendario di MetaTrader 5 lo esporti dal tuo terminale.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c5.t">Market Research e Studio</h3>
+        <p data-i18n="home.more.c5.b">Domande sui mercati, come «quanto spesso Londra rompe il massimo dell'Asia?», risolte con codice e statistica, e la prova che dice se il risultato era osservabile in tempo reale. Lo Studio misura un ingresso contro un ingresso a caso.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c6.t">Portafoglio</h3>
+        <p data-i18n="home.more.c6.b">Più Strategie e più mercati su un conto solo, simulati insieme barra per barra: curva combinata al netto dei costi, drawdown combinato, correlazione fra i membri e Monte Carlo del totale.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c7.t">Challenge prop ed EA con le regole</h3>
+        <p data-i18n="home.more.c7.b">Otto programmi FTMO e The5ers, con fonte e data. La challenge si gioca minuto per minuto sull'equity, su migliaia di percorsi. Poi l'EA con le regole della prop: le mostra e le rispetta dove può, ma gap, slippage e latenza restano.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c8.t">Monitoraggio</h3>
+        <p data-i18n="home.more.c8.b">Le Strategie e i Portafogli che scegli, seguiti sui dati nuovi mentre l'app è aperta, con la curva vera dentro il ventaglio del Monte Carlo. Non è trading dal vivo e non si collega a un conto.</p>
+      </article>
+      <article class="card">
+        <h3 data-i18n="home.more.c9.t">Progetti in un file</h3>
+        <p data-i18n="home.more.c9.b">Il progetto è un file: si copia, si sposta, si archivia. Strategie e Concetti si mandano a un'altra persona in un file .sqa, con tutto quello che serve per farli girare.</p>
+      </article>
     </div>
   </div>
 </section>
@@ -417,8 +860,10 @@
     <p class="text-small t3" data-i18n-html="home.measure.src">
       Dato riportato da <a href="https://www.brokernotes.co/forex-trading-industry-statistics"
       rel="nofollow noopener" target="_blank">BrokerNotes</a>.
-      La verifica del nostro export: 4.986 barre confrontate una per una con
-      MetaTrader&nbsp;5, zero divergenze.
+      Una verifica del nostro export: sull'indicatore di verifica (un RSI),
+      4.986 barre di AUDUSD M5 confrontate una per una con MetaTrader&nbsp;5 il
+      13 agosto 2026, zero divergenze. Riguarda la formula dell'indicatore, non
+      i trade di un EA.
     </p>
     <p class="text-small t3" data-i18n="home.measure.note">
       Un backtest resta una misura su dati storici, non una previsione dei
@@ -440,15 +885,17 @@
     </div>
     <p class="lead" data-i18n-html="home.vault.lead">
       All'inizio la piattaforma mette da parte l'ultimo <strong>25%</strong> dello
-      storico di ogni mercato. Studio, Strategie, Ottimizzazione e Portafoglio
-      non lo vedono: non è un out-of-sample, è un cancello.
+      storico di ogni mercato. Studio, Strategie, Ottimizzazione, walk-forward,
+      Portafoglio, Market Research e Data Analyst si fermano al confine: non è
+      un out-of-sample, è un cancello.
     </p>
     <p data-i18n-html="home.vault.body">
       La differenza è tutta lì. Un out-of-sample si può riguardare all'infinito,
       e infatti si riguarda finché non dà ragione. Questa fetta no. Quando pensi
       di aver finito <strong>spendi una verifica</strong>, e ne hai
-      <strong>cinque</strong> per Strategia. Si spende su una configurazione già
-      decisa e congelata — mai per cercarne una migliore.
+      <strong>cinque</strong> per Strategia e cinque per Portafoglio. Si spende
+      su una configurazione già decisa e congelata — mai per cercarne una
+      migliore.
     </p>
     <!-- La scena. Le parole che finiscono DENTRO il canvas stanno qui in nodi
          nascosti: così restano traducibili come tutte le altre e check-i18n.js
@@ -466,12 +913,18 @@
     <p class="text-small t3" data-i18n="home.vault.note">
       Il confine si ricalcola ogni volta sullo storico disponibile, e non viene
       mai salvato: scaricando dati più recenti la finestra scorre in avanti da
-      sé.
+      sé. Il 25% è la quota di partenza, e si può cambiare.
     </p>
   </div>
 </section>
 
-<!-- ===================== EDGE O RUMORE ===================== -->
+<!-- ===================== EDGE O RUMORE =====================
+     ⚠️ Fino alla 1.4.1 il numero di tentativi è MOSTRATO, ma per le Strategie
+     non entra nel Deflated Sharpe, che resta uguale al Probabilistic Sharpe
+     (FUNZIONI.md, «Testi superati»). Per questo la sezione non dice più che la
+     soglia «si alza con i tentativi»: lo dirà quando l'app lo farà.
+     Il semaforo è quello della Strategia dimostrativa dell'assistente
+     (schermata 14), ricopiato voce per voce: RED, GREEN e N/D come nell'app. -->
 <section class="bg-soft" id="evidenza">
   <div class="wrap-narrow">
     <div class="sec-head">
@@ -480,31 +933,54 @@
     </div>
     <p class="lead" data-i18n-html="home.edge.lead">
       Con abbastanza tentativi una curva che sale la trova chiunque. Per questo
-      la piattaforma tiene il conto di <strong>quante configurazioni hai già
-      provato su quel mercato</strong> — e alza la soglia man mano.
+      ogni backtest si chiude con un <strong>verdetto sull'overfitting a
+      semaforo</strong>, che mette insieme più prove invece di fidarsi di una.
     </p>
     <p data-i18n-html="home.edge.body">
-      Il conto è per mercato, non per sessione: due timeframe sullo stesso
-      storico non sono due prove indipendenti, e vengono contati una volta sola.
-      Sopra la soglia la lettura è «non spiegabile solo dal numero di prove» —
-      che non vuol dire «vero». Sotto, è «indistinguibile dal migliore di quelle
-      prove», e viene scritto così.
+      Sharpe probabilistico, permutazioni e bootstrap, il peso del trade
+      migliore, la tenuta fra in-sample e out-of-sample. Accanto resta in vista
+      <strong>quante configurazioni hai già provato su quel mercato</strong>. E
+      nello Studio ogni ingresso si confronta anche con un ingresso a caso sullo
+      stesso mercato.
     </p>
-    <figure class="sc" id="sc-evidenza">
-      <canvas class="sc-canvas" aria-hidden="true"></canvas>
-      <figcaption class="sr-only" data-i18n="home.edge.alt">La soglia da battere cresce col numero di tentativi già fatti su quel mercato: lo stesso risultato, che all'inizio la superava, a un certo punto non la supera più.</figcaption>
-      <span class="sc-words" hidden>
-        <i data-i18n="home.edge.w1">tentativi su questo mercato</i>
-        <i data-i18n="home.edge.w2">soglia da battere</i>
-        <i data-i18n="home.edge.w3">il tuo risultato</i>
-        <i data-i18n="home.edge.w4">sopra la soglia</i>
-        <i data-i18n="home.edge.w5">indistinguibile dal caso</i>
-      </span>
-    </figure>
+    <div class="pastiglie semaforo" id="sc-evidenza">
+      <div class="sem-head">
+        <span class="sem-title" data-i18n="home.edge.head">Verdetto overfitting</span>
+        <span class="sem-verdict" data-i18n="home.edge.verdict">Rischio moderato</span>
+      </div>
+      <div class="pas" data-stato="rosso">
+        <span class="pas-voce" data-i18n="home.edge.r1">Significatività statistica</span>
+        <span class="pas-esito">RED</span>
+      </div>
+      <div class="pas" data-stato="verde">
+        <span class="pas-voce" data-i18n="home.edge.r2">Probabilistic Sharpe Ratio</span>
+        <span class="pas-esito">GREEN</span>
+      </div>
+      <div class="pas" data-stato="nd">
+        <span class="pas-voce" data-i18n="home.edge.r3">Stabilità per anno</span>
+        <span class="pas-esito">N/D</span>
+      </div>
+      <div class="pas" data-stato="verde">
+        <span class="pas-voce" data-i18n="home.edge.r4">Peso del trade migliore</span>
+        <span class="pas-esito">GREEN</span>
+      </div>
+      <div class="pas" data-stato="verde">
+        <span class="pas-voce" data-i18n="home.edge.r5">Track record vs minimo richiesto</span>
+        <span class="pas-esito">GREEN</span>
+      </div>
+      <div class="pas" data-stato="nd">
+        <span class="pas-voce" data-i18n="home.edge.r6">Tenuta in-sample / out-of-sample</span>
+        <span class="pas-esito">N/D</span>
+      </div>
+    </div>
 
+    <p class="text-small t3" data-i18n="home.edge.cap">
+      Il verdetto della Strategia dimostrativa qui sopra, sull'oro in D1,
+      calcolato sugli R al lordo di ogni costo: com'è nell'app, voce per voce.
+    </p>
     <p class="text-small t3" data-i18n="home.edge.note">
-      Se i campioni non bastano il verdetto non viene ammorbidito: non viene
-      mostrato.
+      Se i dati non bastano per decidere, la voce resta N/D: non diventa verde
+      per gentilezza.
     </p>
   </div>
 </section>
@@ -563,8 +1039,9 @@
       <a class="btn btn-primary btn-lg" href="pricing.html" data-i18n="home.hero.cta1">Abbonati</a>
     </div>
     <p class="text-small t3 mt-3" data-i18n="home.end.local">
-      Gira sul tuo computer, macOS e Windows. Nessun cloud obbligatorio,
-      nessun dato che parte.
+      Gira sul tuo computer, macOS e Windows: dati, progetti e biblioteca
+      restano lì, senza cloud obbligatorio. L'assistente è facoltativo: se lo
+      usi, quello che legge va al tuo servizio Claude.
     </p>
     <p class="text-small t3" data-i18n="home.end.note">
       SpaceQuant non è un broker: non esegue ordini e non accede al tuo conto.
@@ -591,6 +1068,7 @@
       <div>
         <h4 data-i18n="ft.product">Prodotto</h4>
         <a href="index.html#come-funziona" data-i18n="nav.how">Come funziona</a>
+        <a href="index.html#assistente" data-i18n="nav.ai">Assistente AI</a>
         <a href="index.html#ottimizzazione" data-i18n="nav.opt">Ottimizzazione</a>
         <a href="pricing.html" data-i18n="nav.pricing">Abbonamento</a>
         <a href="download.html" data-i18n="nav.dl">Download</a>
@@ -598,7 +1076,7 @@
       </div>
       <div>
         <h4 data-i18n="ft.support">Assistenza</h4>
-        <a data-cfg-href="supportEmail" href="#"><span data-cfg="supportEmail">da definire</span></a>
+        <a data-cfg-href="supportEmail" href="#"><span data-cfg="supportEmail">info@oriontradedynamics.com</span></a>
       </div>
     </div>
     <div class="disclaimer">
@@ -648,5 +1126,6 @@
 <script src="assets/space3d.js"></script>
 <script src="assets/flow.js"></script>
 <script src="assets/scene.js"></script>
+<script src="assets/assistente.js"></script>
 </body>
 </html>

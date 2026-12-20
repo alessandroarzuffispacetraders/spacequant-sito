@@ -125,8 +125,16 @@ section.tight { padding: clamp(2.5rem, 6vw, 4rem) 0; }
 .site-header {
   position: sticky; top: 0; z-index: 50;
   background: rgba(255, 255, 255, .72);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
   border-bottom: 1px solid var(--border);
+}
+/* ⚠️ Il bianco al 72% regge solo con la sfocatura: senza, il testo che scorre
+   sotto si legge attraverso la testata, mescolato a marchio e menu. Safari
+   fino a iOS 17 — e quindi ogni browser su quegli iPhone — conosce solo la
+   forma con `-webkit-`; dove la sfocatura manca del tutto, testata piena. */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .site-header { background: rgba(255, 255, 255, .97); }
 }
 .site-header .wrap {
   display: flex; align-items: center; gap: 22px;
@@ -1120,6 +1128,9 @@ td strong { color: var(--text); }
   margin-top: clamp(3rem, 6vw, 5rem);
 }
 @media (min-width: 860px) { .feat-pair { grid-template-columns: 1fr 1fr; } }
+/* Una riga lunga del codice d'esempio scorre nel suo pannello: senza questo
+   allargherebbe la colonna, e la pagina, sotto i 390 px. */
+.feat-pair > * { min-width: 0; }
 
 .feat {
   background: var(--bg-soft);
@@ -2481,22 +2492,6 @@ html.pay-open { overflow: hidden; }
   background: #fff; color: var(--text);
 }
 .bk-field input:focus { outline: 2px solid var(--violet); outline-offset: 0; border-color: transparent; }
-.bk-days { border: 0; margin: 0; padding: 0; }
-.bk-days legend { padding: 0; margin-bottom: 8px; font-size: .86rem; font-weight: 620; color: var(--text); }
-.bk-days-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.bk-day { position: relative; }
-.bk-day input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
-.bk-day span {
-  display: inline-block;
-  padding: 8px 14px; border-radius: 999px;
-  border: 1px solid var(--border-2);
-  font-size: .9rem; color: var(--t2);
-  text-transform: capitalize;
-  transition: background .15s, color .15s, border-color .15s;
-}
-.bk-day-any span { text-transform: none; }
-.bk-day input:checked + span { background: var(--text); border-color: var(--text); color: #fff; }
-.bk-day input:focus-visible + span { outline: 2px solid var(--blue); outline-offset: 2px; }
 .bk-manca { margin: 0; color: var(--amber); font-weight: 600; font-size: .92rem; }
 .bk-form-note { margin: 0; text-align: center; font-size: .82rem; color: var(--t3); }
 
@@ -2702,3 +2697,451 @@ body.con-barra .site-footer { padding-bottom: 104px; }
 .plan-promo .promo-code.copied { background: var(--violet); color: #fff; }
 .plan-promo-note { flex-basis: 100%; color: var(--t3); font-size: .82rem; }
 .ab-sum .plan-promo { margin: 1rem 0 0; max-width: 440px; }
+
+/* =============================================================================
+   24. ASSISTENTE AI (index.html, #assistente — assets/assistente.js)
+   -----------------------------------------------------------------------------
+   Senza la classe `ai-on` (niente JavaScript, o animazioni ridotte) la sezione
+   è un elenco di sei passi, ciascuno con la sua schermata ferma. Con `ai-on`
+   diventa una pista: lo schermo resta fermo al centro e la sequenza avanza
+   con lo scorrimento.
+   Dentro lo schermo le misure sono in PUNTI DELLA FINESTRA DELL'APP
+   (1680×1050, come le schermate): la tela intera si scala con un transform,
+   quindi qui i px sono quelli dell'app, non dello schermo di chi legge.
+   ============================================================================= */
+.ai { padding-bottom: clamp(3rem, 6vw, 5rem); }
+.ai-layout { max-width: var(--wrap); margin: 0 auto; padding: 0 24px; }
+
+/* --- statico: i passi in colonna ------------------------------------------ */
+.ai-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(2.4rem, 5vw, 3.6rem); }
+.ai-step { min-width: 0; }
+.ai-step-head {
+  display: flex; align-items: center; gap: 12px;
+  font-size: 1.15rem; margin: 0 0 .45em;
+}
+.ai-step-n {
+  flex: 0 0 auto;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: .82rem; font-weight: 700; color: #fff;
+  background: var(--grad);
+}
+.ai-step-b { color: var(--t2); margin: 0 0 1.1rem; max-width: 64ch; }
+.ai-fig {
+  margin: 0; border-radius: 12px; overflow: hidden;
+  background: #050506;
+  box-shadow: 0 24px 60px -30px rgba(0,0,0,.45);
+}
+.ai-fig img { display: block; width: 100%; height: auto; }
+.ai-view { display: none; }
+.ai-demo {
+  max-width: 760px; margin: clamp(1.6rem, 4vw, 2.4rem) auto .5rem;
+  text-align: center; font-weight: 600; color: var(--text);
+}
+.ai-note { max-width: 760px; margin: 0 auto; text-align: center; }
+
+/* --- animato: la pista e lo schermo --------------------------------------- */
+.ai.ai-on .ai-track { height: 620vh; position: relative; }
+.ai.ai-on .ai-stage {
+  position: sticky; top: var(--header-h);
+  height: calc(100vh - var(--header-h));
+  display: flex; align-items: center;
+  overflow: hidden;
+}
+@supports (height: 100svh) {
+  .ai.ai-on .ai-stage { height: calc(100svh - var(--header-h)); }
+}
+.ai.ai-on .ai-layout {
+  width: 100%; max-width: 1440px;
+  display: grid; grid-template-columns: 290px minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 48px); align-items: center;
+}
+.ai.ai-on .ai-fig { display: none; }
+.ai.ai-on .ai-view { display: block; min-width: 0; }
+.ai.ai-on .ai-steps { gap: 2px; }
+.ai.ai-on .ai-step {
+  padding: 10px 14px; border-radius: 14px;
+  opacity: .42; cursor: pointer;
+  transition: opacity .25s, background-color .25s;
+}
+.ai.ai-on .ai-step:hover { opacity: .75; }
+.ai.ai-on .ai-step.on { opacity: 1; background: var(--bg-soft); }
+.ai.ai-on .ai-step:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.ai.ai-on .ai-step-head { font-size: 1rem; margin: 0; }
+.ai.ai-on .ai-step-n { width: 26px; height: 26px; font-size: .76rem; }
+/* Su computer si apre solo il testo del passo in corso: sei testi interi non
+   starebbero in uno schermo. La riga si apre in altezza (0fr → 1fr). */
+.ai.ai-on .ai-step-bw {
+  display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .3s ease;
+}
+.ai.ai-on .ai-step.on .ai-step-bw { grid-template-rows: 1fr; }
+.ai.ai-on .ai-step-b {
+  overflow: hidden; min-height: 0;
+  font-size: .9rem; line-height: 1.5;
+  margin: 0; padding-left: 38px;
+}
+.ai.ai-on .ai-step.on .ai-step-b { padding-top: .5em; }
+
+.ai-screen {
+  position: relative;
+  width: 100%;
+  max-width: calc((100vh - var(--header-h) - 72px) * 1.6);
+  margin: 0 auto;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #050506;
+  box-shadow: 0 30px 80px -34px rgba(0,0,0,.55), 0 0 0 1px rgba(0,0,0,.06);
+  isolation: isolate;
+}
+@supports (height: 100svh) {
+  .ai-screen { max-width: calc((100svh - var(--header-h) - 72px) * 1.6); }
+}
+.ai-dots { display: none; justify-content: center; gap: 7px; margin: 14px 0 0; }
+.ai-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--border-2); transition: background-color .2s, transform .2s; }
+.ai-dots i.on { background: var(--text); transform: scale(1.25); }
+
+/* --- la tela: 1680×1050 punti, scalata da assistente.js ------------------- */
+.ai-canvas {
+  position: absolute; left: 0; top: 0;
+  width: 1680px; height: 1050px;
+  transform-origin: 0 0;
+  background: #050506;
+  will-change: transform;
+}
+.ai-l { position: absolute; left: 0; top: 0; width: 1680px; height: 1050px; opacity: 0; }
+.ai-l img { display: block; width: 100%; height: 100%; }
+.ai-l-sx { width: 1246px; }
+.ai-l[data-l="vuota"] { opacity: 1; }
+/* il ritaglio del pannello della schermata 12: si vede solo la zona della
+   chat, dal filo dell'intestazione a quello del campo di testo */
+.ai-l-pann {
+  left: 1248px; top: 12px; width: 420px; height: 1026px;
+  z-index: 3;
+  clip-path: inset(46px 0 159px 0);
+}
+
+/* --- il pannello ricreato (misure dalle schermate 09, 10 e 11) ----------- */
+.aip {
+  position: absolute; left: 1248px; top: 12px;
+  width: 420px; height: 1026px;
+  box-sizing: border-box;
+  border: 1px solid #232328; border-radius: 12px;
+  background: #0f0f11; color: #f2f2f7;
+  overflow: hidden; z-index: 2;
+  font-family: var(--sans); font-size: 12.5px; line-height: 20px;
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+  opacity: 0;
+}
+.aip p { margin: 0; }
+.aip svg { display: block; flex: 0 0 auto; }
+.aip-head {
+  position: absolute; left: 0; top: 0; right: 0; height: 44px;
+  border-bottom: 1px solid #232328;
+}
+.aip-spark { position: absolute; left: 13.5px; top: 15.5px; color: #4f7cff; }
+.aip-title { position: absolute; left: 34px; top: 12px; font-size: 14.25px; line-height: 22px; font-weight: 650; color: #fff; }
+.aip-ico { position: absolute; top: 14px; color: #a1a1a6; }
+.aip-nuova .aip-ico-on::before {
+  content: ''; position: absolute; left: -6px; top: -6px;
+  width: 28px; height: 28px; border-radius: 7px;
+  background: #19191d; z-index: -1;
+}
+.aip-ico-on { z-index: 0; }
+
+.aip-chat { position: absolute; left: 0; right: 0; top: 45px; height: 821px; overflow: hidden; }
+.aip-welcome, .aip-flow { position: absolute; left: 0; top: -45px; width: 418px; height: 1100px; }
+.aip-welcome { text-align: center; }
+.aip-logo { position: absolute; left: 189.5px; top: 296px; }
+.aip-q { position: absolute; left: 0; right: 0; top: 341px; font-size: 20px; line-height: 26px; font-weight: 700; color: #fff; }
+.aip-ctx { position: absolute; left: 0; right: 0; top: 374.5px; font-size: 12.25px; line-height: 18px; color: #a1a1a6; }
+.aip-chips { position: absolute; left: 0; right: 0; top: 408px; line-height: 0; }
+.aip-chips span {
+  display: inline-block; box-sizing: border-box;
+  height: 30px; line-height: 28px; padding: 0 11.5px; margin: 0 3.5px 7px;
+  border: 1px solid #29292f; border-radius: 15px;
+  color: #e5e5ea; font-size: 12.1px;
+}
+.aip-hint { position: absolute; left: 0; right: 0; top: 491px; font-size: 11.5px; line-height: 17.5px; color: #8e8e93; }
+
+.aip-i { position: absolute; left: 14px; opacity: 0; }
+.aip-bubble {
+  left: 65px; width: 339px; height: 219px; box-sizing: border-box;
+  padding: 9.5px 0 0 13px;
+  background: #19191d; border-radius: 14px 14px 4px 14px;
+  font-size: 13px; line-height: 20px; color: #f2f2f7;
+}
+.aip-bubble span { display: block; white-space: nowrap; }
+.aip-who { font-size: 10.9px; line-height: 16px; font-weight: 600; color: #8e8e93; }
+.aip-row { display: flex; align-items: center; height: 20px; gap: 5px; white-space: nowrap; }
+.aip-row svg { margin-left: -.5px; }
+.aip-think { color: #c7c7cc; font-size: 12.2px; }
+.aip-think svg { color: #a1a1a6; }
+.aip-tool, .aip-wait { color: #a1a1a6; font-size: 11.75px; }
+.aip-tool svg { color: #4ade80; }
+
+.aip-card {
+  width: 390px; box-sizing: border-box; height: 242px;
+  background: #1a1a1f; border: 1px solid #3a3a42; border-radius: 10px;
+  color: #d1d1d6;
+}
+.aip-card.aip-confermata { height: 235px; }
+.aip-card2 { height: 181px; }
+.aip-card2.aip-confermata { height: 174px; }
+.aip-card > * { position: absolute; left: 12px; right: 12px; }
+.aip-ct { top: 9px; display: flex; align-items: center; gap: 6px; font-size: 12px; line-height: 19px; font-weight: 700; color: #fff; white-space: nowrap; }
+.aip-card ul { top: 36.5px; margin: 0; padding: 0; list-style: none; }
+.aip-card li { position: relative; padding-left: 18px; line-height: 18px; margin-bottom: 2px; white-space: nowrap; }
+.aip-card li::before {
+  content: ''; position: absolute; left: 3px; top: 7px;
+  width: 4.5px; height: 4.5px; border-radius: 50%; background: #d1d1d6;
+}
+.aip-code { top: 176.5px; line-height: 18px; padding-left: 13px; color: #e5e5ea; }
+.aip-code i {
+  position: absolute; left: 0; top: 5px;
+  border-left: 7px solid #d1d1d6; border-top: 4px solid transparent; border-bottom: 4px solid transparent;
+}
+.aip-btns { top: 201px; height: 28px; text-align: right; font-size: 0; }
+.aip-card2 .aip-btns { top: 141px; }
+.aip-btns span {
+  display: inline-block; box-sizing: border-box; height: 28px; vertical-align: top;
+  line-height: 26px; border-radius: 6px; font-size: 12.1px; font-weight: 600; color: #fff;
+  border: 1px solid transparent; text-align: center;
+}
+.aip-no { width: 69.5px; margin-right: 9px; background: #121215; border-color: #232328 !important; }
+.aip-yes { width: 85px; background: #2a64f0; }
+.aip-yes.aip-premuto { background: #2457d6; box-shadow: 0 0 0 3px rgba(224,72,159,.35); }
+.aip-ok { top: 206.5px; line-height: 18px; font-weight: 600; color: #86efac; display: none; }
+.aip-card2 .aip-ok { top: 146.5px; }
+.aip-confermata .aip-btns { display: none; }
+.aip-confermata .aip-ok { display: block; }
+
+.aip-pill {
+  left: 167.5px; height: 26px; box-sizing: border-box;
+  padding: 0 12px 0 21px; line-height: 24px;
+  border: 1px solid #232328; border-radius: 13px; background: #0f0f11;
+  font-size: 11.7px; font-weight: 600; color: #f2f2f7; white-space: nowrap;
+}
+.aip-pill i { position: absolute; left: 8.5px; top: 8.5px; width: 7px; height: 7px; border-radius: 50%; background: #685aff; }
+.aip-nav { display: flex; align-items: center; height: 28px; gap: 5px; color: #a1a1a6; white-space: nowrap; }
+.aip-nav em { font-style: italic; font-size: 12px; }
+.aip-open {
+  position: absolute; left: 246.5px; top: 0; width: 119px; height: 28px; box-sizing: border-box;
+  border: 1px solid #2e2e33; border-radius: 7px; background: #121215;
+  line-height: 26px; text-align: center; font-size: 12.1px; font-weight: 600; color: #fff;
+}
+
+.aip-input {
+  position: absolute; left: 10px; width: 398px; bottom: 42px; height: 116px;
+  box-sizing: border-box;
+  border: 1px solid #33333a; border-radius: 16px; background: #0f0f11;
+}
+.aip-ta {
+  position: absolute; left: 13px; right: 13px; top: 11.5px; height: 20px;
+  overflow: hidden; font-size: 13px; line-height: 20px; color: #f2f2f7;
+}
+.aip-ph { position: absolute; left: 0; top: 0; color: #6e6e73; white-space: nowrap; }
+.aip-typed { display: block; white-space: normal; }
+.aip-scrive .aip-typed::after {
+  content: ''; display: inline-block; width: 1.5px; height: 15px;
+  margin-left: 1px; vertical-align: -3px; background: #f2f2f7;
+}
+.aip-plus, .aip-mic { position: absolute; bottom: 48.5px; color: #a1a1a6; }
+.aip-plus { left: 14.5px; }
+.aip-mic { left: 44.5px; }
+.aip-foot { position: absolute; left: 0; right: 0; bottom: 14.5px; height: 20px; }
+.aip-sel {
+  position: absolute; top: 0; display: flex; align-items: center; gap: 4px;
+  line-height: 20px; font-size: 12.5px; color: #d1d1d6; white-space: nowrap;
+}
+.aip-sel svg:last-child { color: #8e8e93; margin-left: 1px; }
+.aip-cc i { width: 7px; height: 7px; border-radius: 50%; background: #4ade80; margin: 0 1px 0 3px; }
+.aip-send, .aip-stop {
+  position: absolute; right: 8.5px; bottom: 8.5px;
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+}
+.aip-send { background: #2a64f0; color: #fff; }
+.aip-stop { background: #d4d4d8; visibility: hidden; }
+.aip-stop i { width: 10.5px; height: 10.5px; border-radius: 2.5px; background: #0f0f11; }
+.aip-disc {
+  position: absolute; left: 0; right: 0; top: 987px;
+  font-size: 10.35px; line-height: 14px; color: #8a8a8f; text-align: center;
+}
+
+/* --- il cursore ------------------------------------------------------------ */
+.ai-cursor { position: absolute; left: 0; top: 0; z-index: 5; opacity: 0; pointer-events: none; }
+.ai-cursor svg { display: block; filter: drop-shadow(0 1px 1.5px rgba(0,0,0,.5)); }
+.ai-ring {
+  position: absolute; left: -17px; top: -17px; width: 34px; height: 34px;
+  border-radius: 50%; border: 2.5px solid #7b8cff;
+  opacity: 0; box-sizing: border-box;
+}
+
+/* --- telefono e tablet: lo schermo resta orizzontale, al centro ------------
+   I passi si leggono sotto, uno alla volta, nello stesso riquadro. */
+@media (max-width: 1099px) {
+  .ai.ai-on .ai-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px; padding: 0 12px;
+    align-content: center;
+  }
+  .ai.ai-on .ai-view { order: -1; }
+  .ai.ai-on .ai-steps { display: grid; gap: 0; max-width: 640px; margin: 0 auto; width: 100%; }
+  .ai.ai-on .ai-step {
+    grid-area: 1 / 1; padding: 0 6px;
+    opacity: 0; pointer-events: none; background: none !important;
+    cursor: default;
+  }
+  .ai.ai-on .ai-step.on { opacity: 1; pointer-events: auto; }
+  .ai.ai-on .ai-step-bw { grid-template-rows: 1fr; transition: none; }
+  .ai.ai-on .ai-step-b { padding-left: 38px; font-size: .92rem; }
+  .ai-dots { display: flex; }
+  .ai-screen { border-radius: 10px; max-width: none; }
+}
+@media (max-width: 520px) {
+  .ai.ai-on .ai-layout { padding: 0 8px; }
+  .ai.ai-on .ai-step-head { font-size: .98rem; }
+  .ai.ai-on .ai-step-b { padding-left: 0; font-size: .88rem; }
+  .ai.ai-on .ai-step.on .ai-step-b { padding-top: .4em; }
+}
+
+/* --- telefono: si entra nell'app ------------------------------------------
+   La classe `ai-tel` la mette assistente.js (sotto i 640 px di finestra): è
+   lui a decidere anche la camera, e una soglia scritta due volte si scolla
+   (trappola 31). Fondo scuro come l'app, schermo da bordo a bordo e più alto
+   ma sempre orizzontale, i bordi in alto e in basso che sfumano nel buio,
+   sopra una barra a sei segmenti che si riempie scorrendo (--f, da 0 a 1). */
+.ai.ai-on.ai-tel .ai-stage { background: #050506; }
+.ai.ai-on.ai-tel .ai-layout { padding: 0; gap: 20px; }
+.ai.ai-on.ai-tel .ai-view { display: flex; flex-direction: column; gap: 16px; }
+.ai.ai-on.ai-tel .ai-dots {
+  order: -1;
+  display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px;
+  margin: 0; padding: 0 16px;
+}
+.ai.ai-on.ai-tel .ai-dots i {
+  position: relative; overflow: hidden;
+  width: auto; height: 3px; border-radius: 2px;
+  background: rgba(255, 255, 255, .18); transform: none;
+}
+.ai.ai-on.ai-tel .ai-dots i::after {
+  content: ""; position: absolute; inset: 0;
+  background: #fff;
+  transform-origin: 0 50%; transform: scaleX(var(--f, 0));
+}
+.ai.ai-on.ai-tel .ai-screen {
+  aspect-ratio: auto; max-width: none;
+  height: min(80vw, 48vh);
+  border-radius: 0; box-shadow: none;
+  transform-origin: 50% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent);
+}
+@supports (height: 100svh) {
+  .ai.ai-on.ai-tel .ai-screen { height: min(80vw, 48svh); }
+}
+.ai.ai-on.ai-tel .ai-steps { padding: 0 18px; }
+.ai.ai-on.ai-tel .ai-step { transition: none; }
+.ai.ai-on.ai-tel .ai-step-head { color: #f5f5f7; }
+.ai.ai-on.ai-tel .ai-step-b { color: rgba(245, 245, 247, .72); padding-left: 38px; }
+
+/* =============================================================================
+   25. DETTAGLI DELLE SEZIONI AGGIORNATE (dicembre 2026, app 1.4.1)
+   ============================================================================= */
+/* il Concetto validato, accanto al suo nome */
+.chip-ok {
+  font-family: var(--sans); font-weight: 600;
+  color: #1f8a3b; background: rgba(52,199,89,.12); border-color: transparent;
+}
+
+/* il semaforo dell'overfitting, ricopiato dalla schermata 14 */
+.sem-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 12px; flex-wrap: wrap; margin: 0 2px 4px;
+}
+.sem-title { font-weight: 650; color: var(--text); }
+.sem-verdict {
+  font-size: .86rem; font-weight: 650;
+  padding: 5px 12px; border-radius: 8px;
+  background: rgba(199,119,0,.13); color: var(--amber);
+}
+.pas[data-stato="verde"] .pas-esito { background: rgba(52,199,89,.13);  color: #1f8a3b; }
+.pas[data-stato="rosso"] .pas-esito { background: rgba(224,49,49,.11);  color: #c92a2a; }
+.pas[data-stato="nd"]    .pas-esito { background: rgba(0,0,0,.07);      color: var(--t2); }
+
+/* =============================================================================
+   26. SCHERMATE VERE DELL'APP E «TUTTO IL RESTO»
+   Il Chart, il Data Analyst e la Biblioteca si mostrano con le schermate
+   della 1.4.1 (assets/img/app/, AVIF e WebP in tre larghezze). La cornice è
+   scura come l'app, così l'immagine non sembra ritagliata dal bianco della
+   pagina. Sotto i 700 px le quattro schermate piccole del Data Analyst
+   diventano una fila che scorre di lato: niente JavaScript, e la pagina non
+   si allarga (lo scorrimento sta dentro la fila).
+   ============================================================================= */
+.shot { margin: 0; min-width: 0; }
+.shot-frame {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #050506;
+  border: 1px solid #1c1c22;
+  box-shadow: 0 24px 60px -34px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .06);
+}
+.shot-frame picture, .shot-frame img { display: block; width: 100%; height: auto; }
+.shot figcaption {
+  margin-top: .8rem;
+  font-size: .9rem;
+  line-height: 1.5;
+  color: var(--t2);
+  max-width: 74ch;
+}
+.shot-chart { margin-top: clamp(2.6rem, 5vw, 4rem); }
+.shot-big   { margin-bottom: clamp(1.8rem, 3.4vw, 2.6rem); }
+
+.shot-strip { display: grid; gap: clamp(20px, 3vw, 32px); }
+.shot-pair  { display: grid; gap: clamp(20px, 3vw, 32px); }
+@media (min-width: 700px) { .shot-strip { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 860px) { .shot-pair  { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 699px) {
+  .shot-strip {
+    grid-auto-flow: column;
+    grid-auto-columns: 86%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 24px;
+    margin-inline: -24px;
+    padding: 0 24px 10px;
+    scrollbar-width: thin;
+  }
+  .shot-strip > .shot { scroll-snap-align: start; }
+}
+
+/* i punti sotto le schermate: titolo breve e due righe */
+.punti {
+  display: grid;
+  gap: 22px 32px;
+  margin-top: clamp(2.2rem, 4vw, 3.2rem);
+}
+.punti > * { min-width: 0; }
+@media (min-width: 720px) {
+  .punti   { grid-template-columns: repeat(3, 1fr); }
+  .punti-4 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1000px) { .punti-4 { grid-template-columns: repeat(4, 1fr); } }
+.punto { border-top: 1px solid var(--border-2); padding-top: 14px; }
+.punto h3 { font-size: 1.02rem; margin: 0 0 .35em; }
+.punto p  { font-size: .93rem; color: var(--t2); margin: 0; }
+.shot-note { margin: 1.8rem 0 0; }
+
+/* «Tutto il resto»: sta dopo la Biblioteca, bianca come lei; una riga
+   sottile le separa. */
+.resto { border-top: 1px solid var(--border); }
+@media (min-width: 640px) { .resto-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 980px) { .resto-grid { grid-template-columns: repeat(3, 1fr); } }
+.resto-grid .card { padding: 26px; }
+.resto-grid .card h3 { font-size: 1.08rem; }
+.resto-grid .card p  { font-size: .93rem; color: var(--t2); }
